@@ -1,4 +1,5 @@
 import os
+import mysql.connector
 import pytest
 
 from app import app as flask_app
@@ -15,23 +16,36 @@ def client():
         yield c
 
 
-def aplicar_entorno_testing_bd(monkeypatch):
-    """Fuerza Config.DB_NEGOCIO y Config.DB_SEGURIDAD hacia automall_test / seguridad_test."""
-    monkeypatch.setenv("FLASK_ENV", "testing")
+def _credenciales_smoke(database: str) -> dict:
     host = os.getenv("DB_TEST_HOST", os.getenv("DB_HOST", Config.DB_NEGOCIO.get("host", "localhost")))
     user = os.getenv("DB_TEST_USER", os.getenv("DB_USER", Config.DB_NEGOCIO.get("user", "root")))
     password = os.getenv("DB_TEST_PASSWORD", os.getenv("DB_PASSWORD", Config.DB_NEGOCIO.get("password", "")))
+    return {
+        "host": host,
+        "user": user,
+        "password": password,
+        "database": database,
+    }
 
-    monkeypatch.setitem(Config.DB_NEGOCIO, "host", host)
-    monkeypatch.setitem(Config.DB_NEGOCIO, "user", user)
-    monkeypatch.setitem(Config.DB_NEGOCIO, "password", password)
-    monkeypatch.setitem(Config.DB_NEGOCIO, "database", "automall_test")
 
-    monkeypatch.setitem(Config.DB_SEGURIDAD, "host", host)
-    monkeypatch.setitem(Config.DB_SEGURIDAD, "user", user)
-    monkeypatch.setitem(Config.DB_SEGURIDAD, "password", password)
-    monkeypatch.setitem(Config.DB_SEGURIDAD, "database", "seguridad_test")
+def _conectar_negocio_test(cls=None):
+    return mysql.connector.connect(**_credenciales_smoke("automall_test"))
 
-    # Reiniciar pools para que tomen las bases de datos de prueba
-    monkeypatch.setattr(ConexionBD, "_pool_negocio", None)
-    monkeypatch.setattr(ConexionBD, "_pool_seguridad", None)
+
+def _conectar_seguridad_test(cls=None):
+    return mysql.connector.connect(**_credenciales_smoke("seguridad_test"))
+
+
+def aplicar_entorno_testing_bd(monkeypatch):
+    """Fuerza ConexionBD y Config hacia automall_test / seguridad_test sin recrear pools."""
+    monkeypatch.setenv("FLASK_ENV", "testing")
+    creds_neg = _credenciales_smoke("automall_test")
+    creds_seg = _credenciales_smoke("seguridad_test")
+
+    for clave, valor in creds_neg.items():
+        monkeypatch.setitem(Config.DB_NEGOCIO, clave, valor)
+    for clave, valor in creds_seg.items():
+        monkeypatch.setitem(Config.DB_SEGURIDAD, clave, valor)
+
+    monkeypatch.setattr(ConexionBD, "obtener_conexion", classmethod(_conectar_negocio_test))
+    monkeypatch.setattr(ConexionBD, "obtener_conexion_seguridad", classmethod(_conectar_seguridad_test))
