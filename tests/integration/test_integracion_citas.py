@@ -51,7 +51,6 @@ def _asegurar_cliente_citas():
 def cliente():
     app.config['TESTING'] = True
     app.config['WTF_CSRF_ENABLED'] = False
-    app.secret_key = 'test_secret'
     with app.test_client() as c:
         yield c
 
@@ -65,8 +64,8 @@ def _sesion_cliente(c, cedula='25000111'):
 
 def _sesion_admin(c):
     with c.session_transaction() as sess:
-        sess['cedula_usuario'] = '12345678'
-        sess['usuario_nombre'] = 'Admin Test'
+        sess['cedula_usuario'] = CEDULA_ADMIN_VALIDA
+        sess['usuario_nombre'] = 'yesenia'
         sess['cod_rol'] = 1
 
 

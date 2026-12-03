@@ -1,3 +1,4 @@
+from datetime import datetime
 from models.db import ConexionBD
 
 class CitasModel:
@@ -40,6 +41,12 @@ class CitasModel:
         fecha_limpia = str(fecha).strip()
         hora_str = str(hora).strip()
         hora_busqueda = hora_str[:5] if len(hora_str) >= 5 else hora_str
+
+        try:
+            datetime.strptime(fecha_limpia, "%Y-%m-%d")
+            datetime.strptime(hora_busqueda, "%H:%M")
+        except ValueError:
+            return 0
         
         if cod_cita_excluir:
             sql = """

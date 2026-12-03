@@ -17,6 +17,10 @@ def requiere_permiso(modulo, tipo_permiso):
                 flash("Error de seguridad: Acción o permiso no reconocido.")
                 return redirect(url_for('index'))
 
+            # Super Usuario tiene acceso completo sobre los módulos
+            if int(cod_rol) == 1:
+                return f(*args, **kwargs)
+
             # Invocamos la verificación relacional
             tiene_acceso = Permiso.verificar_acceso(cod_rol, modulo, tipo_permiso)
             

@@ -213,7 +213,7 @@ def taller_de_prueba():
     cur = conn.cursor()
     try:
         cur.execute(
-            "INSERT INTO taller (nombre_taller, direccion, estado) VALUES ('Taller Integración Test', 'Av Test 100', '1');"
+            "INSERT INTO taller (nombre_taller, direccion, estado) VALUES ('Taller Mecánico Central', 'Av Test 100', '1');"
         )
         cod_taller = cur.lastrowid
         return cod_taller

@@ -52,7 +52,7 @@ jobs:
           ssl=0
           EOF
           chmod 600 ~/.my.cnf
-          mysql -e "SET GLOBAL max_connections = 500;"
+          mysql -e "SET GLOBAL max_connections = 500; SET GLOBAL sql_mode = 'NO_ENGINE_SUBSTITUTION';"
           mysql -e "CREATE DATABASE IF NOT EXISTS automall CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
           mysql -e "CREATE DATABASE IF NOT EXISTS seguridad CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
           mysql -e "CREATE DATABASE IF NOT EXISTS automall_test CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"

@@ -82,7 +82,7 @@ class TestUILogin:
         """CI-LOG-09: El botón 'Regístrate en AutoMall' navega al formulario de registro."""
         page.goto(f"{base_url}/login")
         page.click("a:has-text('Regístrate en AutoMall')")
-        page.wait_for_url("**/registrar_clientes**", timeout=5000)
+        page.wait_for_url("**/registro**", timeout=5000)
         assert "/login" not in page.url
 
     def test_ci_log_10_logout_redirige_y_bloquea_ruta_protegida(self, page, base_url):

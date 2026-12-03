@@ -181,6 +181,52 @@ def registrar_venta():
 
         cedula_cliente = data.get('cedula_cliente')
         cod_venta = resultado.get("cod_venta")
+        placa_vendida = data.get('placa')
+
+        # Cancelar citas pendientes del vehículo vendido y notificar a otros clientes interesados
+        if placa_vendida:
+            try:
+                from models.db import ConexionBD
+                conn_citas = ConexionBD.obtener_conexion()
+                cur_citas = conn_citas.cursor(dictionary=True)
+                try:
+                    cur_citas.execute(
+                        """
+                        SELECT c.cod_citas, c.cedula_usuario, c.fecha, c.hora
+                        FROM citas c
+                        INNER JOIN catalogo cat ON c.cod_catalogo = cat.cod_catalogo
+                        WHERE cat.placa = %s AND c.estado = 'Pendiente' AND c.activo = 1
+                        """,
+                        (placa_vendida,),
+                    )
+                    citas_pendientes = cur_citas.fetchall()
+                    if citas_pendientes:
+                        cur_citas.execute(
+                            """
+                            UPDATE citas c
+                            INNER JOIN catalogo cat ON c.cod_catalogo = cat.cod_catalogo
+                            SET c.estado = 'Cancelada', c.activo = 0
+                            WHERE cat.placa = %s AND c.estado = 'Pendiente' AND c.activo = 1
+                            """,
+                            (placa_vendida,),
+                        )
+                        conn_citas.commit()
+                        for cita in citas_pendientes:
+                            ced_cita = str(cita.get("cedula_usuario") or "")
+                            if ced_cita and ced_cita != str(cedula_cliente or ""):
+                                NotificacionManager.crear(
+                                    titulo="Cita Cancelada por Venta de Vehículo",
+                                    mensaje=f"Tu cita #{cita['cod_citas']} para el vehículo {placa_vendida} fue cancelada porque el vehículo fue vendido.",
+                                    url_destino="/consultar",
+                                    tipo_destino="CLIENTE",
+                                    id_cliente=ced_cita,
+                                    modulo="citas",
+                                )
+                finally:
+                    cur_citas.close()
+                    conn_citas.close()
+            except Exception as e:
+                print(f"Advertencia cancelando citas por venta #{cod_venta}: {e}")
 
         try:
             NotificacionManager.crear_multiple(
