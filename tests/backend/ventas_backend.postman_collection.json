@@ -1,0 +1,577 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-2222-4444-8888-ventascol0004",
+    "name": "Ventas Backend API Tests v4",
+    "description": "Pruebas adaptadas desde pytest (test_ventas_backend.py) con Body JSON nativo y Login email/password.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "host", "value": "127.0.0.1", "type": "string" },
+    { "key": "port", "value": "5000", "type": "string" },
+    { "key": "login_path", "value": "login", "type": "string" },
+    { "key": "correo_admin", "value": "prueba@gmail.com", "type": "string" },
+    { "key": "password_admin", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "correo_sin_permiso", "value": "sinpermiso@gmail.com", "type": "string" },
+    { "key": "password_sin_permiso", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "cedula_cliente", "value": "12345678", "type": "string" },
+    { "key": "placa", "value": "ABC123", "type": "string" },
+    { "key": "precio_vehiculo", "value": "1000", "type": "string" },
+    { "key": "cod_moneda", "value": "1", "type": "string" },
+    { "key": "cod_venta", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - Seguridad (Sin Autenticación)",
+      "item": [
+        {
+          "name": "GET /ventas/registrar_venta (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] } }
+        },
+        {
+          "name": "GET /ventas/lista_ventas (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/lista_ventas", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "lista_ventas"] } }
+        },
+        {
+          "name": "GET /ventas/api/cliente/Juan (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/api/cliente/Juan", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "cliente", "Juan"] } }
+        },
+        {
+          "name": "GET /ventas/api/vehiculo/ABC123 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/api/vehiculo/ABC123", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "vehiculo", "ABC123"] } }
+        },
+        {
+          "name": "GET /ventas/factura/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/factura/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "factura", "1"] } }
+        },
+        {
+          "name": "POST /ventas/api/cliente/registrar (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/api/cliente/registrar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "cliente", "registrar"] }
+          }
+        },
+        {
+          "name": "POST /ventas/registrar_venta (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        },
+        {
+          "name": "POST /ventas/editar (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/ventas/editar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "editar"] } }
+        },
+        {
+          "name": "POST /ventas/eliminar/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión bloquea acceso (302 o 401)', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401]); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/ventas/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "eliminar", "1"] } }
+        }
+      ]
+    },
+    {
+      "name": "02 - Autenticación",
+      "item": [
+        {
+          "name": "POST Login Usuario Autorizado",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login exitoso (status === success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_admin}}\",\n  \"password\": \"{{password_admin}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Vistas y Búsquedas API",
+      "item": [
+        {
+          "name": "GET /ventas/registrar_venta (200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', function () { pm.response.to.have.status(200); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] } }
+        },
+        {
+          "name": "GET /ventas/lista_ventas (200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', function () { pm.response.to.have.status(200); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/lista_ventas", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "lista_ventas"] } }
+        },
+        {
+          "name": "GET /ventas/api/cliente/{{cedula_cliente}} (200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 y exito true', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.exito).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/api/cliente/{{cedula_cliente}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "cliente", "{{cedula_cliente}}"] } }
+        },
+        {
+          "name": "GET /ventas/api/cliente/Desconocido99999 (404)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Cliente no encontrado retorna 404', function () { pm.response.to.have.status(404); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/api/cliente/Desconocido99999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "cliente", "Desconocido99999"] } }
+        },
+        {
+          "name": "GET /ventas/api/vehiculo/{{placa}} (200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 y exito true', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.exito).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/api/vehiculo/{{placa}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "vehiculo", "{{placa}}"] } }
+        },
+        {
+          "name": "GET /ventas/api/vehiculo/XYZ999NOEXISTE (404)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Vehículo no encontrado retorna 404', function () { pm.response.to.have.status(404); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/api/vehiculo/XYZ999NOEXISTE", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "vehiculo", "XYZ999NOEXISTE"] } }
+        }
+      ]
+    },
+    {
+      "name": "04 - Validaciones y Errores API",
+      "item": [
+        {
+          "name": "POST /ventas/api/cliente/registrar - Vacío (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Campos vacíos retornan 400', function () { pm.response.to.have.status(400); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/api/cliente/registrar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "cliente", "registrar"] }
+          }
+        },
+        {
+          "name": "POST /ventas/api/cliente/registrar - Válido (201)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rand = Math.floor(10000 + Math.random() * 89999);",
+                  "pm.variables.set('rand_cedula', '269' + rand);",
+                  "pm.variables.set('rand_correo', 'ana_' + rand + '@mail.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 y exito true', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(pm.response.json().exito).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula\": \"{{rand_cedula}}\",\n  \"nombre\": \"Ana\",\n  \"apellido\": \"Gómez\",\n  \"telefono\": \"04141234567\",\n  \"direccion\": \"Barquisimeto\",\n  \"correo\": \"{{rand_correo}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/api/cliente/registrar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "cliente", "registrar"] }
+          }
+        },
+        {
+          "name": "POST /ventas/registrar_venta - JSON vacío (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('JSON vacío retorna 400', function () { pm.response.to.have.status(400); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        },
+        {
+          "name": "POST /ventas/registrar_venta - Datos inválidos (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 y exito false', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.json().exito).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"\",\n  \"placa\": \"\",\n  \"tipo_venta\": \"contado\",\n  \"monto_recibido\": 0\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        },
+        {
+          "name": "POST /ventas/registrar_venta - Fecha pasada en crédito (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Fecha pasada retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().exito).to.be.false; });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"placa\": \"{{placa}}\",\n  \"tipo_venta\": \"credito\",\n  \"precio_vehiculo\": 1000,\n  \"monto_recibido\": 500,\n  \"deuda_pendiente\": 500,\n  \"fecha_vencimiento\": \"2020-01-01\",\n  \"cod_metodo\": \"2\",\n  \"cod_moneda\": \"{{cod_moneda}}\",\n  \"referencia\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        },
+        {
+          "name": "POST /ventas/registrar_venta - Referencia vacía método 3 (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin referencia retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().exito).to.be.false; });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"placa\": \"{{placa}}\",\n  \"tipo_venta\": \"contado\",\n  \"precio_vehiculo\": 1000,\n  \"monto_recibido\": 1000,\n  \"deuda_pendiente\": 0,\n  \"cod_metodo\": \"3\",\n  \"cod_banco\": \"1\",\n  \"cod_moneda\": \"{{cod_moneda}}\",\n  \"referencia\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        },
+        {
+          "name": "POST /ventas/registrar_venta - Dato no numérico (500)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 500 y exito false', function () {",
+                  "    pm.response.to.have.status(500);",
+                  "    pm.expect(pm.response.json().exito).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto_recibido\": \"no-es-numero\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Ciclo Completo Venta (Registrar -> PDF -> Editar -> Anular)",
+      "item": [
+        {
+          "name": "1. POST /ventas/registrar_venta (Crédito válido -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = new Date();",
+                  "d.setDate(d.getDate() + 45);",
+                  "pm.variables.set('fecha_futura', d.toISOString().split('T')[0]);",
+                  "const precio = parseFloat(pm.variables.get('precio_vehiculo') || 1000);",
+                  "pm.variables.set('deuda_pendiente', Math.round((precio - 100) * 100) / 100);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Venta registrada (200) y retorna cod_venta', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.exito).to.be.true;",
+                  "    pm.expect(json.cod_venta).to.exist;",
+                  "    pm.expect(json.pdf_url).to.eql('/ventas/factura/' + json.cod_venta);",
+                  "    pm.collectionVariables.set('cod_venta', json.cod_venta);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"placa\": \"{{placa}}\",\n  \"tipo_venta\": \"credito\",\n  \"poder\": false,\n  \"traspaso_papel\": true,\n  \"monto_recibido\": 100.0,\n  \"precio_vehiculo\": {{precio_vehiculo}},\n  \"deuda_pendiente\": {{deuda_pendiente}},\n  \"fecha_vencimiento\": \"{{fecha_futura}}\",\n  \"cod_metodo\": \"2\",\n  \"cod_moneda\": \"{{cod_moneda}}\",\n  \"referencia\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        },
+        {
+          "name": "2. GET /ventas/factura/{{cod_venta}} (PDF -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Factura PDF válida (200)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf');",
+                  "    const cod = pm.variables.get('cod_venta');",
+                  "    pm.expect(pm.response.headers.get('Content-Disposition')).to.include('comprobante_venta_' + cod + '.pdf');",
+                  "    pm.expect(pm.response.text().startsWith('%PDF')).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/factura/{{cod_venta}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "factura", "{{cod_venta}}"] } }
+        },
+        {
+          "name": "3. GET /ventas/factura/999999 (Inexistente -> 404)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Factura inexistente retorna 404', function () { pm.response.to.have.status(404); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/factura/999999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "factura", "999999"] } }
+        },
+        {
+          "name": "4. POST /ventas/editar (302 -> lista_ventas)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = new Date();",
+                  "d.setDate(d.getDate() + 60);",
+                  "pm.variables.set('fecha_futura_edit', d.toISOString().split('T')[0]);",
+                  "const precio = parseFloat(pm.variables.get('precio_vehiculo') || 1000);",
+                  "pm.variables.set('deuda_edit', String(precio + 300));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Edición redirige a lista_ventas (302)', function () {",
+                  "    pm.response.to.have.status(302);",
+                  "    pm.expect(pm.response.headers.get('Location')).to.include('/ventas/lista_ventas');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "cod_venta", "value": "{{cod_venta}}", "type": "text" },
+                { "key": "cedula_cliente", "value": "{{cedula_cliente}}", "type": "text" },
+                { "key": "tipo_venta", "value": "credito", "type": "text" },
+                { "key": "deuda_total", "value": "{{deuda_edit}}", "type": "text" },
+                { "key": "fecha_vencimiento", "value": "{{fecha_futura_edit}}", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/editar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "editar"] }
+          }
+        },
+        {
+          "name": "5. POST /ventas/eliminar/{{cod_venta}} (Anular -> 302)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Anulación redirige a lista_ventas (302)', function () {",
+                  "    pm.response.to.have.status(302);",
+                  "    pm.expect(pm.response.headers.get('Location')).to.include('/ventas/lista_ventas');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/ventas/eliminar/{{cod_venta}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "eliminar", "{{cod_venta}}"] } }
+        },
+        {
+          "name": "6. GET /ventas/api/vehiculo/{{placa}} (Vehículo liberado tras anular)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Vehículo vuelve a estar Disponible (200)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().exito).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/api/vehiculo/{{placa}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "api", "vehiculo", "{{placa}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "06 - Seguridad (Rol Sin Permiso en Ventas)",
+      "item": [
+        {
+          "name": "GET /logout (Limpiar sesión anterior)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/logout", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["logout"] } }
+        },
+        {
+          "name": "Login Usuario Sin Permiso",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login usuario sin permiso exitoso', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_sin_permiso}}\",\n  \"password\": \"{{password_sin_permiso}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        },
+        {
+          "name": "GET /ventas/lista_ventas (Sin permiso -> 302/401/403)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Bloqueado por falta de permiso', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401, 403]); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/ventas/lista_ventas", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "lista_ventas"] } }
+        },
+        {
+          "name": "POST /ventas/registrar_venta (Sin permiso -> 302/401/403)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Bloqueado por falta de permiso', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401, 403]); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        },
+        {
+          "name": "POST /ventas/editar (Sin permiso -> 302/401/403)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Bloqueado por falta de permiso', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401, 403]); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/ventas/editar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "editar"] } }
+        },
+        {
+          "name": "POST /ventas/eliminar/1 (Sin permiso -> 302/401/403)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Bloqueado por falta de permiso', function () { pm.expect(pm.response.code).to.be.oneOf([302, 401, 403]); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/ventas/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "eliminar", "1"] } }
+        }
+      ]
+    }
+  ]
+}

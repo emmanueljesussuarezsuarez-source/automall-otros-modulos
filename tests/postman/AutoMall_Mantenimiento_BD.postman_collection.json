@@ -1,0 +1,490 @@
+{
+  "info": {
+    "name": "AutoMall 1.3 - Mantenimiento de Base de Datos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Auth Admin (POST /login)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_captcha}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"{{admin_email}}\", \"password\": \"{{admin_password}}\", \"captcha\": \"ABCD\"}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login exitoso HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const setCookie = pm.response.headers.get('Set-Cookie') || '';",
+              "const m = setCookie.match(/session=([^;]+)/);",
+              "pm.test('Se recibió cookie de sesión', function () { pm.expect(m).to.not.be.null; });",
+              "if (m) { pm.environment.set('cookie_admin', m[1]); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "00b - Auth Cliente (POST /login)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_captcha}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"{{cliente_email}}\", \"password\": \"{{cliente_password}}\", \"captcha\": \"ABCD\"}"
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login exitoso HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const setCookie = pm.response.headers.get('Set-Cookie') || '';",
+              "const m = setCookie.match(/session=([^;]+)/);",
+              "pm.test('Se recibió cookie de sesión', function () { pm.expect(m).to.not.be.null; });",
+              "if (m) { pm.environment.set('cookie_cliente', m[1]); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-01 - GET /mantenimiento sin sesión (302)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/mantenimiento",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "mantenimiento"
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Redirige a /login (HTTP 302)', function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get('Location')).to.include('/login');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-02 - GET /api/backup/automall con rol cliente (403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_cliente}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/backup/automall",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "backup",
+            "automall"
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Deniega acceso a rol cliente (HTTP 403)', function () {",
+              "    pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-03 - GET /mantenimiento como admin (200 HTML)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/mantenimiento",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "mantenimiento"
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Renderiza vista HTML HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.text()).to.include('html');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-04 - GET /api/backup/otra_bd inválida (400)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/backup/otra_bd",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "backup",
+            "otra_bd"
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rechaza BD no permitida con HTTP 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "    pm.expect(pm.response.json().status).to.eql('error');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-05 - GET /api/backup/automall válido (200 SQL)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/backup/automall",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "backup",
+            "automall"
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Descarga respaldo SQL HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.text()).to.include('CREATE TABLE');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-06 - POST /api/restore/automall sin archivo (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/restore/automall",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "restore",
+            "automall"
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rechaza petición sin archivo HTTP 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-07 - POST /api/restore/automall archivo .txt inválido (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/restore/automall",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "restore",
+            "automall"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "backup_file",
+              "type": "file",
+              "src": "c:\\Users\\david\\OneDrive\\Escritorio\\Versiones\\1.3\\tests\\postman\\sample_invalido.txt"
+            }
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rechaza archivo sin extensión .sql con HTTP 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-08 - POST /api/restore/automall archivo .sql vacío [DEFECTO CICLO 1]",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/restore/automall",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "restore",
+            "automall"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "backup_file",
+              "type": "file",
+              "src": "c:\\Users\\david\\OneDrive\\Escritorio\\Versiones\\1.3\\tests\\postman\\sample_restore_vacio.sql"
+            }
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Debe rechazar archivo .sql vacío (0 bytes) con HTTP 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CB-MANT-09 - POST /api/restore/automall archivo .sql inocuo válido (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/restore/automall",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "restore",
+            "automall"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "backup_file",
+              "type": "file",
+              "src": "c:\\Users\\david\\OneDrive\\Escritorio\\Versiones\\1.3\\tests\\postman\\sample_restore_inocuo.sql"
+            }
+          ]
+        }
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Restaura SQL inocuo HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().status).to.eql('success');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

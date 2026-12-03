@@ -1,0 +1,7 @@
+REGISTRO DE PRUEBAS DE ACEPTACION - AUTOMALL
+Fecha de ejecucion: 2026-11-27T10:51:57-04:00
+Servidor objetivo: http://127.0.0.1:5000
+Alcance de ejecucion: consulta y control de acceso, sin altas, modificaciones ni eliminaciones.
+
+--- Ejecucion de casos seguros (consulta y acceso denegado) ---
+Comando: C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/aceptacion/test_acep_catalogo.py tests/aceptacion/test_aceptacion_bancos.py::test_aceptacion_bancos_acceso_denegado_cliente tests/aceptacion/test_aceptacion_metodos_pago.py::test_aceptacion_metodos_pago_acceso_denegado_cliente tests/aceptacion/test_aceptacion_monedas.py::test_aceptacion_monedas_acceso_denegado_cliente tests/aceptacion/test_aceptacion_pagos.py::test_aceptacion_pagos_admin_acceso_denegado_cliente tests/aceptacion/test_aceptacion_ventas.py::test_aceptacion_ventas_acceso_denegado_cliente -v --tb=short

@@ -1,0 +1,20 @@
+REGISTRO DE PRUEBAS DE INTERFAZ - VEHICULOS
+Fecha: 2026-11-27T10:56:33-04:00
+Servidor: http://127.0.0.1:5000
+Comando: C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/interfaz/test_ui_vehiculo.py -v --tb=short
+--- SALIDA REAL ---
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\OneDrive\Documents\Automall
+configfile: pytest.ini
+plugins: locust-2.47.0, cov-7.1.0, playwright-0.10.0
+collecting ... collected 4 items
+
+tests/interfaz/test_ui_vehiculo.py::test_ui_vehiculo_lista_detalles_y_galeria[chromium] PASSED [ 25%]
+tests/interfaz/test_ui_vehiculo.py::test_ui_vehiculo_registro_y_modales_rapidos[chromium] PASSED [ 50%]
+tests/interfaz/test_ui_vehiculo.py::test_ui_vehiculo_editar_y_historial[chromium] PASSED [ 75%]
+tests/interfaz/test_ui_vehiculo.py::test_ui_vehiculo_responsive_movil[chromium] PASSED [100%]
+
+============================= 4 passed in 16.54s ==============================
+Codigo de salida: 0

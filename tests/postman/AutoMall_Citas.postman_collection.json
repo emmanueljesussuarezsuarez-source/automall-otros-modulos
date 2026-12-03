@@ -1,0 +1,628 @@
+{
+  "info": {
+    "_postman_id": "7fc542f9-9773-4205-a50a-c63546387f81",
+    "name": "AutoMall - Citas",
+    "description": "Pruebas de backend modulo Citas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CB-CITA-01 GET /consultar sin sesion redirige",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 302 a /login', () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/consultar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "consultar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-02 GET /consultar como admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/consultar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "consultar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-03 GET /consultar como cliente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_cliente}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/consultar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "consultar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-04 GET /agendar sin sesion redirige",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 302 a /login', () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/agendar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "agendar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-05 GET /agendar como cliente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_cliente}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/agendar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "agendar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-06 GET /agendar como admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/agendar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "agendar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-07 POST /agendar datos vacios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 con validacion', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_cliente}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/agendar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "agendar"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "fecha_cita",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "hora_cita",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "cod_catalogo",
+              "value": "",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-08 POST /agendar admin sin cliente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 con advertencia', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/agendar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "agendar"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "fecha_cita",
+              "value": "2029-08-15",
+              "type": "text"
+            },
+            {
+              "key": "hora_cita",
+              "value": "10:00",
+              "type": "text"
+            },
+            {
+              "key": "cod_catalogo",
+              "value": "6",
+              "type": "text"
+            },
+            {
+              "key": "cedula_cliente",
+              "value": "",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-09 POST /agendar valido como cliente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Agenda sin fallo 500 (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_cliente}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/agendar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "agendar"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "fecha_cita",
+              "value": "2029-08-15",
+              "type": "text"
+            },
+            {
+              "key": "hora_cita",
+              "value": "10:00",
+              "type": "text"
+            },
+            {
+              "key": "cod_catalogo",
+              "value": "6",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-10 POST /modificar ID inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Maneja error sin fallo 500 (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/modificar/999999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "modificar",
+            "999999"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "fecha",
+              "value": "2029-08-15",
+              "type": "text"
+            },
+            {
+              "key": "hora",
+              "value": "10:00",
+              "type": "text"
+            },
+            {
+              "key": "estado",
+              "value": "Pendiente",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-11 POST /modificar cita existente admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Actualiza sin fallo 500 (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/modificar/{{cod_cita_prueba}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "modificar",
+            "{{cod_cita_prueba}}"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "fecha",
+              "value": "2029-08-16",
+              "type": "text"
+            },
+            {
+              "key": "hora",
+              "value": "14:00",
+              "type": "text"
+            },
+            {
+              "key": "estado",
+              "value": "Pendiente",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-12 POST /finalizar sin permiso cliente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Deniega acceso (302 o 200)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_cliente}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/finalizar/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "finalizar",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-13 POST /finalizar cita admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Finaliza sin fallo 500 (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/finalizar/{{cod_cita_prueba}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "finalizar",
+            "{{cod_cita_prueba}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CITA-14 POST /eliminar cita admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Elimina sin fallo 500 (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/eliminar/{{cod_cita_prueba}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "eliminar",
+            "{{cod_cita_prueba}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "info": {
+    "_postman_id": "f6a7b8c9-7777-4444-8888-bancoscol0001",
+    "name": "Bancos Backend API Tests",
+    "description": "Pruebas adaptadas desde pytest (test_bancos_backend.py) para Postman Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "host", "value": "127.0.0.1", "type": "string" },
+    { "key": "port", "value": "5000", "type": "string" },
+    { "key": "login_path", "value": "login", "type": "string" },
+    { "key": "correo_admin", "value": "prueba@gmail.com", "type": "string" },
+    { "key": "password_admin", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "correo_sin_permiso", "value": "sinpermiso@gmail.com", "type": "string" },
+    { "key": "password_sin_permiso", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "nombre_banco_prueba", "value": "PM Banco Init", "type": "string" },
+    { "key": "nombre_banco_editado", "value": "PM BancoEd Init", "type": "string" },
+    { "key": "cod_banco_prueba", "value": "999999", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - Seguridad (Sin Autenticación)",
+      "item": [
+        {
+          "name": "GET /bancos/gestion (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] } }
+        },
+        {
+          "name": "POST /bancos/gestion (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "SinAuth", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] }
+          }
+        },
+        {
+          "name": "POST /bancos/editar/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "SinAuth", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/editar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "editar", "1"] }
+          }
+        },
+        {
+          "name": "POST /bancos/eliminar/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/bancos/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "eliminar", "1"] } }
+        }
+      ]
+    },
+    {
+      "name": "02 - Autenticación",
+      "item": [
+        {
+          "name": "POST Login Usuario Autorizado",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login exitoso (status === success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_admin}}\",\n  \"password\": \"{{password_admin}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Ciclo CRUD Bancos",
+      "item": [
+        {
+          "name": "1. POST /bancos/gestion (Crear único -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rand = Math.floor(1000 + Math.random() * 8999);",
+                  "pm.collectionVariables.set('nombre_banco_prueba', 'PM Banco ' + rand);",
+                  "pm.collectionVariables.set('nombre_banco_editado', 'PM BancoEd ' + rand);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Banco creado (200 y status success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || '').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_banco", "value": "{{nombre_banco_prueba}}", "type": "text" },
+                { "key": "estado", "value": "Activo", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] }
+          }
+        },
+        {
+          "name": "2. POST /bancos/gestion (Duplicado real -> 400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Duplicado retorna 400 y mensaje registrado', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status).to.eql('error');",
+                  "    pm.expect(json.message).to.include('registrado');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_banco", "value": "{{nombre_banco_prueba}}", "type": "text" },
+                { "key": "estado", "value": "Activo", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] }
+          }
+        },
+        {
+          "name": "3. GET /bancos/gestion (Listar y extraer cod_banco -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Lista bancos (200) y extrae cod_banco creado', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const html = pm.response.text();",
+                  "    const nombre = pm.variables.get('nombre_banco_prueba');",
+                  "    const idx = html.indexOf(nombre);",
+                  "    pm.expect(idx, 'No se encontró ' + nombre + ' en el HTML').to.be.above(-1);",
+                  "    const trStart = html.lastIndexOf('<tr', idx);",
+                  "    const trEnd = html.indexOf('</tr>', idx);",
+                  "    const fila = (trStart !== -1 && trEnd !== -1) ? html.slice(trStart, trEnd) : html.slice(Math.max(0, idx - 300), idx + 500);",
+                  "    const match =",
+                  "        fila.match(/\\/bancos\\/(?:editar|eliminar)\\/(\\d+)/) ||",
+                  "        fila.match(/data-(?:id|cod|banco)[a-z-]*=[\"'](\\d+)[\"']/i) ||",
+                  "        fila.match(/(?:editar|eliminar)[^(]*\\(\\s*['\"]?(\\d+)/i) ||",
+                  "        fila.match(/<td[^>]*>\\s*(\\d+)\\s*<\\/td>/i);",
+                  "    pm.expect(match, 'No se pudo extraer cod_banco de la fila HTML').to.not.be.null;",
+                  "    pm.collectionVariables.set('cod_banco_prueba', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] } }
+        },
+        {
+          "name": "4. POST /bancos/editar/{{cod_banco_prueba}} (Editar -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Banco editado (200 y status success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || '').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_banco", "value": "{{nombre_banco_editado}}", "type": "text" },
+                { "key": "estado", "value": "Activo", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/editar/{{cod_banco_prueba}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "editar", "{{cod_banco_prueba}}"] }
+          }
+        },
+        {
+          "name": "5. POST /bancos/eliminar/{{cod_banco_prueba}} (Desactivar -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Banco desactivado (200 y status success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || '').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/bancos/eliminar/{{cod_banco_prueba}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "eliminar", "{{cod_banco_prueba}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "04 - Validaciones y Errores (400 / 404)",
+      "item": [
+        {
+          "name": "POST /bancos/gestion - Nombre vacío (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Nombre vacío retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] }
+          }
+        },
+        {
+          "name": "POST /bancos/gestion - Nombre muy corto 'A' (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Nombre corto retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "A", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] }
+          }
+        },
+        {
+          "name": "POST /bancos/gestion - Nombre > 50 chars (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Nombre largo retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] }
+          }
+        },
+        {
+          "name": "POST /bancos/editar/999999 - ID inexistente (400/404)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ID inexistente retorna 400 o 404 y error', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 404]);",
+                  "    pm.expect(pm.response.json().status).to.eql('error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "Fantasma", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/editar/999999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "editar", "999999"] }
+          }
+        },
+        {
+          "name": "POST /bancos/eliminar/999999 - ID inexistente (400/404)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('ID inexistente retorna 400 o 404 y error', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 404]);",
+                  "    pm.expect(pm.response.json().status).to.eql('error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/bancos/eliminar/999999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "eliminar", "999999"] } }
+        }
+      ]
+    },
+    {
+      "name": "05 - Seguridad (Rol Sin Permiso en Bancos)",
+      "item": [
+        {
+          "name": "GET /logout (Limpiar sesión anterior)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/logout", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["logout"] } }
+        },
+        {
+          "name": "Login Usuario Sin Permiso",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login usuario sin permiso exitoso', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_sin_permiso}}\",\n  \"password\": \"{{password_sin_permiso}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        },
+        {
+          "name": "GET /bancos/gestion (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] } }
+        },
+        {
+          "name": "POST /bancos/gestion (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "SinPerm", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "gestion"] }
+          }
+        },
+        {
+          "name": "POST /bancos/editar/1 (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_banco", "value": "SinPerm", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/bancos/editar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "editar", "1"] }
+          }
+        },
+        {
+          "name": "POST /bancos/eliminar/1 (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/bancos/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["bancos", "eliminar", "1"] } }
+        }
+      ]
+    }
+  ]
+}

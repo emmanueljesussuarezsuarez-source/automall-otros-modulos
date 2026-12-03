@@ -1,0 +1,26 @@
+# Entorno y secretos
+.env
+*.env
+.venv/
+venv/
+env/
+
+# Python y caché
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Artefactos de ejecución y pruebas
+resultado.xml
+tests/reportes locust/
+*.log
+
+# Binarios locales
+ngrok.exe
+
+# IDE
+.vscode/
+.idea/

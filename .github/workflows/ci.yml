@@ -1,0 +1,79 @@
+name: CI/CD AutoMall
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  pruebas-automatizadas:
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        image: mariadb:10.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DB_HOST: "127.0.0.1"
+      DB_USER: "root"
+      DB_PASSWORD: ""
+      DB_TEST_HOST: "127.0.0.1"
+      DB_TEST_USER: "root"
+      DB_TEST_PASSWORD: ""
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar cliente MariaDB y cargar bases de datos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mariadb-client
+          cat << 'EOF' > ~/.my.cnf
+          [client]
+          host=127.0.0.1
+          user=root
+          ssl=0
+          EOF
+          chmod 600 ~/.my.cnf
+          mysql -e "CREATE DATABASE IF NOT EXISTS automall CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+          mysql -e "CREATE DATABASE IF NOT EXISTS seguridad CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+          mysql -e "CREATE DATABASE IF NOT EXISTS automall_test CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+          mysql -e "CREATE DATABASE IF NOT EXISTS seguridad_test CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+          mysql automall < automall.sql
+          mysql seguridad < seguridad.sql
+          mysql automall_test < automall.sql
+          mysql seguridad_test < seguridad.sql
+
+      - name: Instalar dependencias de Python y Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install chromium --with-deps
+
+      - name: Ejecutar suite completa de pruebas
+        run: |
+          python -m pytest tests/unit tests/backend tests/integration tests/smoke tests/interfaz tests/aceptacion -v --junitxml=resultado.xml
+
+      - name: Subir reporte JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-xml-automall
+          path: resultado.xml

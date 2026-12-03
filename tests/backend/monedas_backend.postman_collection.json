@@ -1,0 +1,474 @@
+{
+  "info": {
+    "_postman_id": "d4e5f6a7-5555-4444-8888-monedascol0001",
+    "name": "Monedas Backend API Tests",
+    "description": "Pruebas adaptadas desde pytest (test_monedas_backend.py) para Postman Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "host", "value": "127.0.0.1", "type": "string" },
+    { "key": "port", "value": "5000", "type": "string" },
+    { "key": "login_path", "value": "login", "type": "string" },
+    { "key": "correo_admin", "value": "prueba@gmail.com", "type": "string" },
+    { "key": "password_admin", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "correo_sin_permiso", "value": "sinpermiso@gmail.com", "type": "string" },
+    { "key": "password_sin_permiso", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "nombre_mon_prueba", "value": "PM Mon Init", "type": "string" },
+    { "key": "nombre_mon_editado", "value": "PM MonEd Init", "type": "string" },
+    { "key": "cod_mon_prueba", "value": "999999", "type": "string" },
+    { "key": "nombre_dig_prueba", "value": "PM Dig Init", "type": "string" },
+    { "key": "nombre_dig_editado", "value": "PM DigEd Init", "type": "string" },
+    { "key": "cod_dig_prueba", "value": "999999", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - Seguridad (Sin Autenticación)",
+      "item": [
+        {
+          "name": "GET /monedas/gestion (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/monedas/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "gestion"] } }
+        },
+        {
+          "name": "POST /monedas/crear (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "crear"] } }
+        },
+        {
+          "name": "POST /monedas/editar/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/editar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "editar", "1"] } }
+        },
+        {
+          "name": "POST /monedas/eliminar/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "eliminar", "1"] } }
+        },
+        {
+          "name": "POST /monedas-digitales/crear (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "crear"] } }
+        },
+        {
+          "name": "POST /monedas-digitales/editar/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/editar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "editar", "1"] } }
+        },
+        {
+          "name": "POST /monedas-digitales/eliminar/1 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "eliminar", "1"] } }
+        }
+      ]
+    },
+    {
+      "name": "02 - Autenticación",
+      "item": [
+        {
+          "name": "POST Login Usuario Autorizado",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login exitoso (status === success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_admin}}\",\n  \"password\": \"{{password_admin}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Ciclo CRUD Monedas Regulares y Digitales",
+      "item": [
+        {
+          "name": "1. POST /monedas/crear (Regular única -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rand = Math.floor(1000 + Math.random() * 8999);",
+                  "pm.collectionVariables.set('nombre_mon_prueba', 'PM Mon ' + rand);",
+                  "pm.collectionVariables.set('nombre_mon_editado', 'PM MonEd ' + rand);",
+                  "pm.collectionVariables.set('nombre_dig_prueba', 'PM Dig ' + rand);",
+                  "pm.collectionVariables.set('nombre_dig_editado', 'PM DigEd ' + rand);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Moneda regular creada (200 y success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || '').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_moneda", "value": "{{nombre_mon_prueba}}", "type": "text" },
+                { "key": "simbolo", "value": "PM", "type": "text" },
+                { "key": "estado", "value": "Activo", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "crear"] }
+          }
+        },
+        {
+          "name": "2. POST /monedas/crear (Duplicado real -> 400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Moneda duplicada retorna 400 y error', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_moneda", "value": "{{nombre_mon_prueba}}", "type": "text" },
+                { "key": "simbolo", "value": "PM", "type": "text" },
+                { "key": "estado", "value": "Activo", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "crear"] }
+          }
+        },
+        {
+          "name": "3. POST /monedas-digitales/crear (Digital única -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Moneda digital creada (200 y success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || '').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_digital", "value": "{{nombre_dig_prueba}}", "type": "text" },
+                { "key": "simbolo_digital", "value": "PD", "type": "text" },
+                { "key": "estado_digital", "value": "1", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "crear"] }
+          }
+        },
+        {
+          "name": "4. POST /monedas-digitales/crear (Duplicado real -> 400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Digital duplicada retorna 400 y error', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_digital", "value": "{{nombre_dig_prueba}}", "type": "text" },
+                { "key": "simbolo_digital", "value": "PD", "type": "text" },
+                { "key": "estado_digital", "value": "1", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "crear"] }
+          }
+        },
+        {
+          "name": "5. GET /monedas/gestion (Listar y extraer IDs creados -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Lista monedas regulares y digitales (200) y extrae IDs', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const html = pm.response.text();",
+                  "",
+                  "    function extraerId(nombre, rutaPrefijo) {",
+                  "        const idx = html.indexOf(nombre);",
+                  "        pm.expect(idx, 'No se encontró ' + nombre + ' en el HTML').to.be.above(-1);",
+                  "        const trStart = html.lastIndexOf('<tr', idx);",
+                  "        const trEnd = html.indexOf('</tr>', idx);",
+                  "        const fila = (trStart !== -1 && trEnd !== -1) ? html.slice(trStart, trEnd) : html.slice(Math.max(0, idx - 300), idx + 500);",
+                  "        const reRuta = new RegExp('\\\\/' + rutaPrefijo + '\\\\/(?:editar|eliminar)\\\\/(\\\\d+)');",
+                  "        const m =",
+                  "            fila.match(reRuta) ||",
+                  "            fila.match(/data-(?:id|cod|mon)[a-z-]*=[\"'](\\d+)[\"']/i) ||",
+                  "            fila.match(/(?:editar|eliminar)[^(]*\\(\\s*['\"]?(\\d+)/i) ||",
+                  "            fila.match(/<td[^>]*>\\s*(\\d+)\\s*<\\/td>/i);",
+                  "        pm.expect(m, 'No se pudo extraer ID para ' + nombre).to.not.be.null;",
+                  "        return m[1];",
+                  "    }",
+                  "",
+                  "    const codMon = extraerId(pm.variables.get('nombre_mon_prueba'), 'monedas');",
+                  "    const codDig = extraerId(pm.variables.get('nombre_dig_prueba'), 'monedas-digitales');",
+                  "    pm.collectionVariables.set('cod_mon_prueba', codMon);",
+                  "    pm.collectionVariables.set('cod_dig_prueba', codDig);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/monedas/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "gestion"] } }
+        },
+        {
+          "name": "6. POST /monedas/editar/{{cod_mon_prueba}} (Editar regular -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Moneda regular editada (200)', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('success'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_moneda", "value": "{{nombre_mon_editado}}", "type": "text" },
+                { "key": "simbolo", "value": "PE", "type": "text" },
+                { "key": "estado", "value": "Activo", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas/editar/{{cod_mon_prueba}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "editar", "{{cod_mon_prueba}}"] }
+          }
+        },
+        {
+          "name": "7. POST /monedas-digitales/editar/{{cod_dig_prueba}} (Editar digital -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Moneda digital editada (200)', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('success'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "nombre_digital", "value": "{{nombre_dig_editado}}", "type": "text" },
+                { "key": "simbolo_digital", "value": "DE", "type": "text" },
+                { "key": "estado_digital", "value": "1", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/editar/{{cod_dig_prueba}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "editar", "{{cod_dig_prueba}}"] }
+          }
+        },
+        {
+          "name": "8. POST /monedas/eliminar/{{cod_mon_prueba}} (Desactivar regular -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Moneda regular eliminada/desactivada (200)', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('success'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/eliminar/{{cod_mon_prueba}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "eliminar", "{{cod_mon_prueba}}"] } }
+        },
+        {
+          "name": "9. POST /monedas-digitales/eliminar/{{cod_dig_prueba}} (Desactivar digital -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Moneda digital eliminada/desactivada (200)', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('success'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/eliminar/{{cod_dig_prueba}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "eliminar", "{{cod_dig_prueba}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "04 - Validaciones y Errores (400)",
+      "item": [
+        {
+          "name": "POST /monedas/crear - Nombre muy corto 'M' (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Nombre corto retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_moneda", "value": "M", "type": "text" }, { "key": "simbolo", "value": "$", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "crear"] }
+          }
+        },
+        {
+          "name": "POST /monedas/crear - Símbolo > 10 chars (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Símbolo largo retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_moneda", "value": "MonedaTest", "type": "text" }, { "key": "simbolo", "value": "SSSSSSSSSSS", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "crear"] }
+          }
+        },
+        {
+          "name": "POST /monedas/crear - Estado inválido (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Estado inválido retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_moneda", "value": "MonedaTest", "type": "text" }, { "key": "simbolo", "value": "$", "type": "text" }, { "key": "estado", "value": "Invalido", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "crear"] }
+          }
+        },
+        {
+          "name": "POST /monedas/editar/999999 - ID inexistente (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('ID inexistente retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_moneda", "value": "X1", "type": "text" }, { "key": "simbolo", "value": "X", "type": "text" }, { "key": "estado", "value": "Activo", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas/editar/999999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "editar", "999999"] }
+          }
+        },
+        {
+          "name": "POST /monedas/eliminar/999999 - ID inexistente (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('ID inexistente retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/eliminar/999999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "eliminar", "999999"] } }
+        },
+        {
+          "name": "POST /monedas-digitales/crear - Nombre muy corto 'B' (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Nombre corto digital retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_digital", "value": "B", "type": "text" }, { "key": "simbolo_digital", "value": "BTC", "type": "text" }, { "key": "estado_digital", "value": "1", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "crear"] }
+          }
+        },
+        {
+          "name": "POST /monedas-digitales/crear - estado_digital no numérico (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('estado_digital inválido retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_digital", "value": "Bitcoin", "type": "text" }, { "key": "simbolo_digital", "value": "BTC", "type": "text" }, { "key": "estado_digital", "value": "invalido", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "crear"] }
+          }
+        },
+        {
+          "name": "POST /monedas-digitales/editar/999999 - ID inexistente (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('ID inexistente digital retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "nombre_digital", "value": "X2", "type": "text" }, { "key": "simbolo_digital", "value": "X", "type": "text" }, { "key": "estado_digital", "value": "1", "type": "text" }] },
+            "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/editar/999999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "editar", "999999"] }
+          }
+        },
+        {
+          "name": "POST /monedas-digitales/eliminar/999999 - ID inexistente (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('ID inexistente digital retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().status).to.eql('error'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/eliminar/999999", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "eliminar", "999999"] } }
+        }
+      ]
+    },
+    {
+      "name": "05 - Seguridad (Rol Sin Permiso en Monedas)",
+      "item": [
+        {
+          "name": "GET /logout (Limpiar sesión anterior)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/logout", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["logout"] } }
+        },
+        {
+          "name": "Login Usuario Sin Permiso",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login usuario sin permiso exitoso', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_sin_permiso}}\",\n  \"password\": \"{{password_sin_permiso}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        },
+        {
+          "name": "GET /monedas/gestion (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/monedas/gestion", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "gestion"] } }
+        },
+        {
+          "name": "POST /monedas/crear (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "crear"] } }
+        },
+        {
+          "name": "POST /monedas/editar/1 (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/editar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "editar", "1"] } }
+        },
+        {
+          "name": "POST /monedas/eliminar/1 (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas", "eliminar", "1"] } }
+        },
+        {
+          "name": "POST /monedas-digitales/crear (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/crear", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "crear"] } }
+        },
+        {
+          "name": "POST /monedas-digitales/editar/1 (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/editar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "editar", "1"] } }
+        },
+        {
+          "name": "POST /monedas-digitales/eliminar/1 (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/monedas-digitales/eliminar/1", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["monedas-digitales", "eliminar", "1"] } }
+        }
+      ]
+    }
+  ]
+}

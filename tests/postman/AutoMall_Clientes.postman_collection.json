@@ -1,0 +1,716 @@
+{
+  "info": {
+    "_postman_id": "d1787ac3-10c2-47fd-97df-68db31663ad7",
+    "name": "AutoMall - Clientes",
+    "description": "Pruebas de backend modulo Clientes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CB-CLIE-01 GET /clientes sin sesion redirige",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 302 a /login', () => {",
+              "  pm.response.to.have.status(302);",
+              "  pm.expect(pm.response.headers.get('Location')).to.include('/login');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-02 GET /clientes admin carga listado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('HTML del listado cargado', () => pm.expect(pm.response.text().length).to.be.above(100));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-03 GET /registrar_clientes carga formulario",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/registrar_clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "registrar_clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-04 POST /registrar_clientes campos vacios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 con validacion', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/registrar_clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "registrar_clientes"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": []
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-05 POST /registrar_clientes cedula invalida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 con error cedula', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/registrar_clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "registrar_clientes"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "cedula",
+              "value": "ABC123",
+              "type": "text"
+            },
+            {
+              "key": "nombre",
+              "value": "Post",
+              "type": "text"
+            },
+            {
+              "key": "apellido",
+              "value": "Test",
+              "type": "text"
+            },
+            {
+              "key": "telefono",
+              "value": "04141234567",
+              "type": "text"
+            },
+            {
+              "key": "direccion",
+              "value": "Dir 1",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "p@t.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "PostPass1!",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-06 POST /registrar_clientes correo invalido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 con error correo', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/registrar_clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "registrar_clientes"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "cedula",
+              "value": "77665544",
+              "type": "text"
+            },
+            {
+              "key": "nombre",
+              "value": "Post",
+              "type": "text"
+            },
+            {
+              "key": "apellido",
+              "value": "Test",
+              "type": "text"
+            },
+            {
+              "key": "telefono",
+              "value": "04141234567",
+              "type": "text"
+            },
+            {
+              "key": "direccion",
+              "value": "Dir 1",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "correo_malo",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "PostPass1!",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-07 POST /registrar_clientes password debil",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 con error password', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/registrar_clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "registrar_clientes"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "cedula",
+              "value": "77665544",
+              "type": "text"
+            },
+            {
+              "key": "nombre",
+              "value": "Post",
+              "type": "text"
+            },
+            {
+              "key": "apellido",
+              "value": "Test",
+              "type": "text"
+            },
+            {
+              "key": "telefono",
+              "value": "04141234567",
+              "type": "text"
+            },
+            {
+              "key": "direccion",
+              "value": "Dir 1",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "p_deb@t.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "123",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-08 POST /registrar_clientes archivo exe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 rechazando archivo', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/registrar_clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "registrar_clientes"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "cedula",
+              "value": "77665544",
+              "type": "text"
+            },
+            {
+              "key": "nombre",
+              "value": "Post",
+              "type": "text"
+            },
+            {
+              "key": "apellido",
+              "value": "Test",
+              "type": "text"
+            },
+            {
+              "key": "telefono",
+              "value": "04141234567",
+              "type": "text"
+            },
+            {
+              "key": "direccion",
+              "value": "Dir 1",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "p_exe@t.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "PostPass1!",
+              "type": "text"
+            },
+            {
+              "key": "foto_perfil",
+              "type": "file",
+              "src": "malware.exe"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-09 POST /registrar_clientes valido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Registro exitoso (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/registrar_clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "registrar_clientes"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "cedula",
+              "value": "77665544",
+              "type": "text"
+            },
+            {
+              "key": "nombre",
+              "value": "Postman",
+              "type": "text"
+            },
+            {
+              "key": "apellido",
+              "value": "Cliente",
+              "type": "text"
+            },
+            {
+              "key": "telefono",
+              "value": "04141234567",
+              "type": "text"
+            },
+            {
+              "key": "direccion",
+              "value": "Av Postman 1",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "postman_cliente@test.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "PostPass1!",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-10 POST /clientes/editar sin sesion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 302 sin sesion', () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/clientes/editar/77665544",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clientes",
+            "editar",
+            "77665544"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "nombre",
+              "value": "X",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-11 POST /clientes/editar campos vacios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Maneja validacion (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes/editar/77665544",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clientes",
+            "editar",
+            "77665544"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": []
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-12 POST /clientes/editar valido admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Actualiza y redirige (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes/editar/77665544",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clientes",
+            "editar",
+            "77665544"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "nombre",
+              "value": "PostmanEdit",
+              "type": "text"
+            },
+            {
+              "key": "apellido",
+              "value": "ClienteEdit",
+              "type": "text"
+            },
+            {
+              "key": "telefono",
+              "value": "04149998877",
+              "type": "text"
+            },
+            {
+              "key": "direccion",
+              "value": "Nueva Dir 2",
+              "type": "text"
+            },
+            {
+              "key": "correo",
+              "value": "postman_cliente@test.com",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CB-CLIE-13 POST /clientes/eliminar inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Maneja error sin fallo 500 (200 o 302)', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "session={{cookie_admin}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes/eliminar/99999999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "clientes",
+            "eliminar",
+            "99999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

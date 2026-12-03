@@ -1,0 +1,484 @@
+{
+  "info": {
+    "_postman_id": "b2c3d4e5-3333-4444-8888-pagoscol0001",
+    "name": "Pagos Backend API Tests",
+    "description": "Pruebas adaptadas desde pytest (test_pagos_backend.py) para Postman Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "host", "value": "127.0.0.1", "type": "string" },
+    { "key": "port", "value": "5000", "type": "string" },
+    { "key": "login_path", "value": "login", "type": "string" },
+    { "key": "correo_admin", "value": "prueba@gmail.com", "type": "string" },
+    { "key": "password_admin", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "correo_sin_permiso", "value": "sinpermiso@gmail.com", "type": "string" },
+    { "key": "password_sin_permiso", "value": "TU_PASSWORD_AQUI", "type": "string" },
+    { "key": "cedula_cliente", "value": "12345678", "type": "string" },
+    { "key": "placa", "value": "ABC123", "type": "string" },
+    { "key": "precio_vehiculo", "value": "1000", "type": "string" },
+    { "key": "cod_moneda", "value": "1", "type": "string" },
+    { "key": "cod_venta", "value": "1", "type": "string" },
+    { "key": "cod_cuentas", "value": "1", "type": "string" },
+    { "key": "cod_pagos", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - Seguridad (Sin Autenticación)",
+      "item": [
+        {
+          "name": "GET /pagos/listar_pagos (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/listar_pagos", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "listar_pagos"] } }
+        },
+        {
+          "name": "GET /pagos/listar_admin (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/listar_admin", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "listar_admin"] } }
+        },
+        {
+          "name": "GET /pagos/obtener_deudas/12345678 (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/obtener_deudas/12345678", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "obtener_deudas", "12345678"] } }
+        },
+        {
+          "name": "GET /pagos/registrar_pago (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/registrar_pago", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "registrar_pago"] } }
+        },
+        {
+          "name": "POST /pagos/procesar (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/anular (Sin sesión)",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sin sesión redirige a /login (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.include('login'); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/pagos/anular", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "anular"] } }
+        }
+      ]
+    },
+    {
+      "name": "02 - Autenticación",
+      "item": [
+        {
+          "name": "POST Login Usuario Autorizado",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login exitoso (status === success)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_admin}}\",\n  \"password\": \"{{password_admin}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Setup (Crear Deuda Temporal)",
+      "item": [
+        {
+          "name": "POST /ventas/registrar_venta (Crear venta a crédito para probar pagos)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = new Date();",
+                  "d.setDate(d.getDate() + 30);",
+                  "pm.variables.set('fecha_futura', d.toISOString().split('T')[0]);",
+                  "const precio = parseFloat(pm.variables.get('precio_vehiculo') || 1000);",
+                  "pm.variables.set('deuda_pendiente', Math.round((precio - 100) * 100) / 100);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Venta a crédito temporal creada (200)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.exito).to.be.true;",
+                  "    pm.collectionVariables.set('cod_venta', String(json.cod_venta));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"placa\": \"{{placa}}\",\n  \"tipo_venta\": \"credito\",\n  \"poder\": false,\n  \"traspaso_papel\": false,\n  \"monto_recibido\": 100.0,\n  \"precio_vehiculo\": {{precio_vehiculo}},\n  \"deuda_pendiente\": {{deuda_pendiente}},\n  \"fecha_vencimiento\": \"{{fecha_futura}}\",\n  \"cod_metodo\": \"2\",\n  \"cod_moneda\": \"{{cod_moneda}}\",\n  \"referencia\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/ventas/registrar_venta", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "registrar_venta"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Vistas y Consultas Pagos",
+      "item": [
+        {
+          "name": "GET /pagos/listar_pagos (200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', function () { pm.response.to.have.status(200); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/listar_pagos", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "listar_pagos"] } }
+        },
+        {
+          "name": "GET /pagos/listar_admin (200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', function () { pm.response.to.have.status(200); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/listar_admin", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "listar_admin"] } }
+        },
+        {
+          "name": "GET /pagos/registrar_pago (200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', function () { pm.response.to.have.status(200); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/registrar_pago", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "registrar_pago"] } }
+        },
+        {
+          "name": "GET /pagos/obtener_deudas/{{cedula_cliente}} (200 y guarda cod_cuentas)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Retorna lista de deudas y captura cod_cuentas', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const deudas = pm.response.json();",
+                  "    pm.expect(deudas).to.be.an('array').that.is.not.empty;",
+                  "    const codVenta = pm.variables.get('cod_venta');",
+                  "    let encontrada = deudas.find(d => String(d.cod_venta) === String(codVenta));",
+                  "    if (!encontrada) {",
+                  "        encontrada = deudas.reduce((max, d) => (d.cod_cuentas > max.cod_cuentas ? d : max), deudas[0]);",
+                  "    }",
+                  "    pm.expect(encontrada.cod_cuentas).to.exist;",
+                  "    pm.collectionVariables.set('cod_cuentas', String(encontrada.cod_cuentas));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/obtener_deudas/{{cedula_cliente}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "obtener_deudas", "{{cedula_cliente}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "05 - Validaciones y Errores Pagos",
+      "item": [
+        {
+          "name": "POST /pagos/procesar - JSON vacío (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('JSON vacío retorna 400 y success false', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.json().success).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/procesar - Cuenta inexistente 999999 (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cuenta inexistente retorna 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.json().success).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"cod_cuentas\": 999999,\n  \"monto_pago\": 50,\n  \"cod_moneda\": {{cod_moneda}},\n  \"cod_metodo\": \"2\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/procesar - Monto 0 (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Monto 0 retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().success).to.be.false; });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"cod_cuentas\": {{cod_cuentas}},\n  \"monto_pago\": 0,\n  \"cod_moneda\": {{cod_moneda}},\n  \"cod_metodo\": \"2\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/procesar - Sobreabono excesivo (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sobreabono retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().success).to.be.false; });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"cod_cuentas\": {{cod_cuentas}},\n  \"monto_pago\": 999999,\n  \"cod_moneda\": {{cod_moneda}},\n  \"cod_metodo\": \"2\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/procesar - Bancario sin referencia ni banco (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Bancario sin referencia retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().success).to.be.false; });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"cod_cuentas\": {{cod_cuentas}},\n  \"monto_pago\": 50,\n  \"cod_moneda\": {{cod_moneda}},\n  \"cod_metodo\": \"3\",\n  \"referencia\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/procesar - Digital sin plataforma ni referencia (400)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Digital sin datos retorna 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().success).to.be.false; });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"cod_cuentas\": {{cod_cuentas}},\n  \"monto_pago\": 50,\n  \"cod_metodo\": \"4\",\n  \"referencia\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/anular - Sin cod_pagos (302)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige con status 302', function () { pm.response.to.have.status(302); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "motivo", "value": "Sin código", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/anular", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "anular"] }
+          }
+        },
+        {
+          "name": "POST /pagos/anular - cod_pagos inexistente 999999 (302)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige con status 302', function () { pm.response.to.have.status(302); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "cod_pagos", "value": "999999", "type": "text" },
+                { "key": "motivo", "value": "No existe", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/anular", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "anular"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Ciclo Real de Pago (Procesar -> Anular -> Limpiar Venta)",
+      "item": [
+        {
+          "name": "1. POST /pagos/procesar (Abono válido $100 -> 200)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Abono procesado (200) y retorna cod_pagos', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.success).to.be.true;",
+                  "    pm.expect(json.cod_pagos).to.exist;",
+                  "    pm.collectionVariables.set('cod_pagos', String(json.cod_pagos));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula_cliente\": \"{{cedula_cliente}}\",\n  \"cod_cuentas\": {{cod_cuentas}},\n  \"monto_pago\": 100,\n  \"cod_moneda\": {{cod_moneda}},\n  \"cod_metodo\": \"2\",\n  \"descripcion\": \"Abono prueba Postman\",\n  \"referencia\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "2. POST /pagos/anular (Anular pago {{cod_pagos}} -> 302)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Pago anulado redirige (302)', function () { pm.response.to.have.status(302); });"] } }],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "cod_pagos", "value": "{{cod_pagos}}", "type": "text" },
+                { "key": "motivo", "value": "Prueba API Postman", "type": "text" }
+              ]
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/anular", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "anular"] }
+          }
+        },
+        {
+          "name": "3. POST /ventas/eliminar/{{cod_venta}} (Limpiar venta temporal -> 302)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Venta temporal anulada (302)', function () { pm.response.to.have.status(302); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/ventas/eliminar/{{cod_venta}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["ventas", "eliminar", "{{cod_venta}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "07 - Seguridad (Rol Sin Permiso en Pagos)",
+      "item": [
+        {
+          "name": "GET /logout (Limpiar sesión anterior)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/logout", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["logout"] } }
+        },
+        {
+          "name": "Login Usuario Sin Permiso",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login usuario sin permiso exitoso', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status, json.message || 'Error en login').to.eql('success');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo_sin_permiso}}\",\n  \"password\": \"{{password_sin_permiso}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "http://{{host}}:{{port}}/{{login_path}}", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["{{login_path}}"] }
+          }
+        },
+        {
+          "name": "GET /pagos/listar_pagos (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/listar_pagos", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "listar_pagos"] } }
+        },
+        {
+          "name": "GET /pagos/listar_admin (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/listar_admin", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "listar_admin"] } }
+        },
+        {
+          "name": "GET /pagos/obtener_deudas/12345678 (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "GET", "url": { "raw": "http://{{host}}:{{port}}/pagos/obtener_deudas/12345678", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "obtener_deudas", "12345678"] } }
+        },
+        {
+          "name": "POST /pagos/procesar (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "http://{{host}}:{{port}}/pagos/procesar", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "procesar"] }
+          }
+        },
+        {
+          "name": "POST /pagos/anular (Sin permiso -> 302 a /)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Redirige a / (302)', function () { pm.response.to.have.status(302); pm.expect(pm.response.headers.get('Location')).to.satisfy(u => u.endsWith('/')); });"] } }],
+          "request": { "method": "POST", "url": { "raw": "http://{{host}}:{{port}}/pagos/anular", "protocol": "http", "host": ["{{host}}"], "port": "{{port}}", "path": ["pagos", "anular"] } }
+        }
+      ]
+    }
+  ]
+}

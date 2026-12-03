@@ -1,0 +1,3176 @@
+[
+    {
+        "id": "19b07d70-dc4f-4bd4-a324-0ff474960de6",
+        "titulo": "Vehículo Eliminado",
+        "mensaje": "El vehículo con placa ACP-161 fue eliminado del inventario.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-27 10:52:49",
+        "leido_por": []
+    },
+    {
+        "id": "41c4dc7b-43f0-4277-9f78-8f7246b620db",
+        "titulo": "Nuevo Vehículo Registrado",
+        "mensaje": "Se ha ingresado el vehículo con placa ACP-161 al inventario.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-27 10:52:44",
+        "leido_por": []
+    },
+    {
+        "id": "d878ade3-071f-46b0-9a04-10b4b3f91f54",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'pagos' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:57:04",
+        "leido_por": []
+    },
+    {
+        "id": "c05b2bb0-e980-4520-9e6e-84bba312b764",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'compras_insumos' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:57:01",
+        "leido_por": []
+    },
+    {
+        "id": "8aeb5b8d-59c4-49af-80b7-d7c39b8b3cfa",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'citas' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:56:56",
+        "leido_por": []
+    },
+    {
+        "id": "2dd62e30-b651-447a-aaa9-0bb008f62dbd",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'citas' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:56:53",
+        "leido_por": []
+    },
+    {
+        "id": "b6096a1d-597e-4503-a40a-444421f147ef",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'servicios' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:56:47",
+        "leido_por": []
+    },
+    {
+        "id": "6391ef4c-6454-490b-b83a-d4175c1544e8",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'mantenimiento' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:56:43",
+        "leido_por": []
+    },
+    {
+        "id": "999e90d7-6d8a-4000-8634-71a7b74f06bb",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'vehiculos' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:56:38",
+        "leido_por": []
+    },
+    {
+        "id": "6082d377-f18b-44b9-9eca-51326ea31091",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'ventas' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-27 09:56:31",
+        "leido_por": []
+    },
+    {
+        "id": "925083a1-ad66-435e-91f8-41eab4614ef5",
+        "titulo": "Nuevo Servicio Registrado",
+        "mensaje": "Se registró el servicio 'pulitura' para el vehículo GH567IJ.",
+        "url_destino": "/servicios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "servicios",
+        "fecha_creacion": "2026-11-27 09:50:09",
+        "leido_por": []
+    },
+    {
+        "id": "4b481fc7-ed8f-443b-be4d-26753d15d47e",
+        "titulo": "Vehículo Eliminado",
+        "mensaje": "El vehículo con placa ACP-399 fue eliminado del inventario.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 12:10:15",
+        "leido_por": []
+    },
+    {
+        "id": "940a4770-2bac-4558-bbc9-8791a89d2856",
+        "titulo": "Nuevo Vehículo Registrado",
+        "mensaje": "Se ha ingresado el vehículo con placa ACP-399 al inventario.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 12:10:08",
+        "leido_por": []
+    },
+    {
+        "id": "b1a7e5b4-dac4-4404-8439-22cc023403ac",
+        "titulo": "Modelo Eliminado",
+        "mensaje": "El modelo 'ID 9' ha sido eliminado del catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 11:57:26",
+        "leido_por": []
+    },
+    {
+        "id": "75418872-7017-4052-98bd-d37efb5435a2",
+        "titulo": "Modelo Actualizado",
+        "mensaje": "Se ha actualizado la información del modelo 'ModEdi bckvu'.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 11:57:22",
+        "leido_por": []
+    },
+    {
+        "id": "11deb7dc-ef81-4d97-9046-5915d371a573",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'ModAce bckvu' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 11:57:19",
+        "leido_por": []
+    },
+    {
+        "id": "b69603b7-633c-435a-9025-a198bf5e67aa",
+        "titulo": "Marca Eliminada",
+        "mensaje": "La marca 'ID 10' ha sido eliminada del sistema.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 11:57:13",
+        "leido_por": []
+    },
+    {
+        "id": "4f59db68-1586-400f-8309-3a6fbdab6743",
+        "titulo": "Marca Actualizada",
+        "mensaje": "Se ha actualizado la información de la marca 'MarcaEdi qxime'.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 11:57:10",
+        "leido_por": []
+    },
+    {
+        "id": "548cb5b2-314f-4bfa-8002-17cf64cd3d0e",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'MarcaAce qxime' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-26 11:57:06",
+        "leido_por": []
+    },
+    {
+        "id": "6faa692a-1c51-484c-9b11-8623c6a881e7",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'automall' (Usuario: 18998754).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-11-25 12:21:51",
+        "leido_por": []
+    },
+    {
+        "id": "5413124b-b651-419f-a858-e9c93673afe7",
+        "titulo": "Método de Pago Actualizado",
+        "mensaje": "Se han modificado los datos del método 'Zinli' (ID: #6).",
+        "url_destino": "/metodos-pago/gestion",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "configuracion",
+        "fecha_creacion": "2026-11-25 12:19:44",
+        "leido_por": []
+    },
+    {
+        "id": "d4eeab1e-c9ca-4817-9059-6779fcc47bae",
+        "titulo": "Rol Actualizado",
+        "mensaje": "Se han actualizado los datos del rol 'Jefe de patio' (ID: #5).",
+        "url_destino": "/roles/gestion",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "roles",
+        "fecha_creacion": "2026-11-25 12:18:47",
+        "leido_por": []
+    },
+    {
+        "id": "4d965ce0-486d-4983-8e58-6fad253ed29a",
+        "titulo": "Nueva Cita Registrada",
+        "mensaje": "El cliente 29880513 agendó una cita para el 2026-11-25 a las 10:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "citas",
+        "fecha_creacion": "2026-11-25 12:02:23",
+        "leido_por": []
+    },
+    {
+        "id": "09622909-25ba-4490-b3b7-9995739520dc",
+        "titulo": "Cita Agendada",
+        "mensaje": "Tu cita ha sido agendada para el 2026-11-25 a las 10:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "citas",
+        "fecha_creacion": "2026-11-25 12:02:23",
+        "leido_por": []
+    },
+    {
+        "id": "2d5153f2-528d-40db-abd1-0a0c0205ad83",
+        "titulo": "Cita Finalizada",
+        "mensaje": "La cita #4 fue marcada como finalizada.",
+        "url_destino": "/consultar",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "citas",
+        "fecha_creacion": "2026-11-25 12:01:24",
+        "leido_por": []
+    },
+    {
+        "id": "e14eec44-64f5-473b-be32-86db925bbe41",
+        "titulo": "Cita Completada",
+        "mensaje": "Tu cita #4 ha sido marcada como finalizada.",
+        "url_destino": "/consultar",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "citas",
+        "fecha_creacion": "2026-11-25 12:01:24",
+        "leido_por": []
+    },
+    {
+        "id": "e1326c31-38a4-4486-8bda-0e30e3494a2c",
+        "titulo": "Reporte de Servicios Generado",
+        "mensaje": "Se ha generado un reporte de servicios.",
+        "url_destino": "/servicios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "servicios",
+        "fecha_creacion": "2026-11-25 11:58:05",
+        "leido_por": []
+    },
+    {
+        "id": "3c09bbd7-1c81-45a1-856b-e593d9f8306f",
+        "titulo": "Reporte de Mantenimiento Generado",
+        "mensaje": "Se ha generado un reporte de mantenimiento operacional.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-11-25 11:57:05",
+        "leido_por": []
+    },
+    {
+        "id": "04f21aff-5dc5-4dc3-ab66-5de58795c36a",
+        "titulo": "Mantenimiento Finalizado",
+        "mensaje": "El mantenimiento #3 del vehículo IJ678KL ha sido finalizado.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-11-25 11:56:48",
+        "leido_por": []
+    },
+    {
+        "id": "c1ea4ed0-fea0-4e8b-8362-d2dac5c85973",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'Antra' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-25 11:45:18",
+        "leido_por": []
+    },
+    {
+        "id": "f99d45ef-34e5-4a53-b422-4f5bce9f996f",
+        "titulo": "Marca Eliminada",
+        "mensaje": "La marca 'ID 6' ha sido eliminada del sistema.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-25 11:44:31",
+        "leido_por": []
+    },
+    {
+        "id": "8d2f6c38-840d-4da0-ad30-256b08cd5ba9",
+        "titulo": "Marca Actualizada",
+        "mensaje": "Se ha actualizado la información de la marca 'hola'.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-25 11:44:22",
+        "leido_por": []
+    },
+    {
+        "id": "fe683291-5663-4465-adcb-e3032bebb271",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Hinday' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-25 11:43:44",
+        "leido_por": []
+    },
+    {
+        "id": "bd87f997-b6f7-43ba-8065-5d81b53e9e6e",
+        "titulo": "Nuevo Registro Externo",
+        "mensaje": "Un nuevo usuario se ha registrado: luis macho (Cédula: 22006655).",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-11-25 11:34:30",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "6836b945-20f7-459f-9d18-2c386003b9cf",
+        "titulo": "Nuevo Mantenimiento Registrado",
+        "mensaje": "Se registró un mantenimiento para el vehículo IJ678KL.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-11-24 16:57:50",
+        "leido_por": []
+    },
+    {
+        "id": "a1ca9928-9a85-460b-8491-dc60000b861d",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'mantenimiento' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-11-24 16:48:18",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "bfa23861-7e23-4ae1-b476-89e8b67c271c",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 18998754 ha actualizado los permisos para el rol (ID: 3).",
+        "url_destino": "/gestionar?cod_rol=3",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-11-24 16:46:14",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "474ff9ca-1f67-4c85-9941-937e290028ce",
+        "titulo": "Nuevo Pago Registrado",
+        "mensaje": "Se ha registrado un pago para el cliente 14094670.",
+        "url_destino": "/pagos/listar_admin",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "pagos",
+        "fecha_creacion": "2026-11-24 16:44:48",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "3d8e616c-1bec-4ccf-98c3-1feb02db9782",
+        "titulo": "Pago Procesado",
+        "mensaje": "Tu pago o abono ha sido procesado con éxito.",
+        "url_destino": "/pagos/listar_pagos",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "14094670",
+        "modulo": "pagos",
+        "fecha_creacion": "2026-11-24 16:44:48",
+        "leido_por": []
+    },
+    {
+        "id": "1100e800-9532-4fc2-8c8c-c0d858bb23ef",
+        "titulo": "Mantenimiento Finalizado",
+        "mensaje": "El mantenimiento #1 del vehículo YUHH544 ha sido finalizado.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-11-24 16:41:18",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "3f27efa6-b20f-4415-b9d9-0b57e1ff14d2",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'hilux' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-24 16:40:20",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "369075b0-02b4-429a-8e5f-ed3df78d6b8d",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Holaa' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-11-24 16:40:05",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "26ccd312-b570-403d-9d5e-c209e88d4057",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'automall' (Usuario: 18998754).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-11-24 13:20:57",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "88d81719-dd47-4d8e-bc13-74b40d329441",
+        "titulo": "Nuevo Banco",
+        "mensaje": "Se ha registrado el banco 'Provincial' en el sistema.",
+        "url_destino": "/bancos/gestion",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "configuracion",
+        "fecha_creacion": "2026-11-18 15:53:17",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "f716429e-9eb9-4ad3-ae34-7f042730a960",
+        "titulo": "Marca Actualizada",
+        "mensaje": "Se ha actualizado la información de la marca 'Volswagenl'.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 11:07:38",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "dd7fb382-a9bc-4d15-8a10-54b3fce4e0c2",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'seguridad' (Usuario: 14094670).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-18 10:58:55",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "a30df913-1fbd-40af-ab38-d2074960ee31",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'automall' (Usuario: 14094670).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-18 10:58:38",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "d36a9925-945c-43d1-bc9e-6769e1e2b3c5",
+        "titulo": "Reporte de Mantenimiento Generado",
+        "mensaje": "Se ha generado un reporte de mantenimiento operacional.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-18 10:51:23",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "2773e3cb-b711-4325-92c0-bccf97746842",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 5).",
+        "url_destino": "/gestionar?cod_rol=5",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:44:40",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "643784f8-217f-4fd2-aa76-79f1328a3dd1",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 5).",
+        "url_destino": "/gestionar?cod_rol=5",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:44:16",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "7b6a49a9-c6c1-4cb0-a4db-6085c9c6f2e8",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 5).",
+        "url_destino": "/gestionar?cod_rol=5",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:43:52",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "ef8c5ccd-c61d-469c-96af-24df9e5ab02a",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 5).",
+        "url_destino": "/gestionar?cod_rol=5",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:43:14",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "f17970d0-c13d-4446-9cd3-b7aa77805509",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 3).",
+        "url_destino": "/gestionar?cod_rol=3",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:42:05",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "f665c35a-3a15-4ca9-9da1-559eb3209a23",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 3).",
+        "url_destino": "/gestionar?cod_rol=3",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:41:29",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "9ad6c7b8-19be-40a1-81f5-99350a7e432b",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 3).",
+        "url_destino": "/gestionar?cod_rol=3",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:40:53",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "f02148b5-bdd7-4069-bbd1-5e6c42f36cef",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 2).",
+        "url_destino": "/gestionar?cod_rol=2",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:40:00",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "bcd14fa4-3a10-4f42-9ed8-23708e5c0812",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 2).",
+        "url_destino": "/gestionar?cod_rol=2",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:39:22",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "18c8d1f5-fc6f-4eab-9c80-c3f42ad2f9ce",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 2).",
+        "url_destino": "/gestionar?cod_rol=2",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:38:48",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "17074768-8932-44a1-8586-e4f9ae42d0f3",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 2).",
+        "url_destino": "/gestionar?cod_rol=2",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:38:34",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "9dda81e5-0ded-4dff-8783-f9f0c0a05a95",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 2).",
+        "url_destino": "/gestionar?cod_rol=2",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-18 09:37:45",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "2c97d231-30a6-428f-8ac9-90b37a1978e2",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'TX' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:28:29",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "4b70e175-f018-4f61-bf82-3a816533bbd8",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'SBR' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:28:22",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "6744fe35-5901-461e-9ae2-3010013975d4",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'corolla' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:25:14",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "83aae91d-cc02-421a-86e3-e177c527cff5",
+        "titulo": "Modelo Actualizado",
+        "mensaje": "Se ha actualizado la información del modelo 'Yaris'.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:24:59",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "57cc3ef0-65e2-4dc1-bca1-601553440862",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'Fiesta Power' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:24:03",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "38d51d2a-fdc1-400a-b87c-7ee78d8684c4",
+        "titulo": "Modelo Actualizado",
+        "mensaje": "Se ha actualizado la información del modelo 'Tipo Uno'.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:23:00",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "4e5a7aa1-402e-45af-8b0e-9c3bd09562c1",
+        "titulo": "Modelo Eliminado",
+        "mensaje": "El modelo 'ID 1' ha sido eliminado del catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:21:22",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "0108f9ee-b2b1-419d-8f81-23f6c5209c05",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Nissan' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:20:44",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "cd74c007-c7b3-4958-bb64-77f6d0304cad",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Toro' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:20:16",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "8a223fa9-cdca-4a2d-b615-41e70f825f49",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Bera' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:20:10",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "5d2494da-c3eb-4de4-a3bb-0908ba1a122a",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Empire keeway' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:20:03",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "774c1f45-f9ea-445d-91f9-8a5cd964a85d",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Jac' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:19:37",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "071846f9-838b-42f2-92d0-9537a3eeea3e",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Chery' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:19:29",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "897f430b-490e-4128-a98e-2eb2292601b1",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Ford' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:19:06",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "0ad55206-1e9d-482f-9e4e-989498a75926",
+        "titulo": "Marca Actualizada",
+        "mensaje": "Se ha actualizado la información de la marca 'Volswagen'.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:18:53",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "fd59c66b-4d97-4e22-8bb3-737eb0fe66e4",
+        "titulo": "Marca Eliminada",
+        "mensaje": "La marca 'ID 6' ha sido eliminada del sistema.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:09:58",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "a5172168-6dd4-4026-91c4-8525a31c7424",
+        "titulo": "Marca Eliminada",
+        "mensaje": "La marca 'ID 4' ha sido eliminada del sistema.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 09:09:49",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "2d6c222d-459c-46d5-b6cc-fca7d9184caa",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'spark' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 05:53:06",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "b2d028b5-35b6-4190-b67a-41a73d7ebf96",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'aveo' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-18 05:52:50",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "4626bc3e-7a7c-41f7-89cf-916e7d90670c",
+        "titulo": "Nuevo Propietario Registrado",
+        "mensaje": "Se ha registrado al propietario Dario Gutierrez (C.I./RIF: 12026273).",
+        "url_destino": "/propietarios/lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "propietarios",
+        "fecha_creacion": "2026-09-18 05:37:21",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "188b4634-6db5-4cee-9945-ec884f78f7de",
+        "titulo": "Nuevo Propietario Registrado",
+        "mensaje": "Se ha registrado al propietario Carmen Escobar (C.I./RIF: 7334352).",
+        "url_destino": "/propietarios/lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "propietarios",
+        "fecha_creacion": "2026-09-18 05:27:10",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "6ad5e157-fdfd-4aec-b781-62962433cde6",
+        "titulo": "Nuevo Registro Externo",
+        "mensaje": "Un nuevo usuario se ha registrado: sdasd adadasdas (Cédula: 2342345555).",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 20:16:24",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "42cd5d13-a316-4b27-a9d1-ae145db8e786",
+        "titulo": "Nuevo Usuario Registrado",
+        "mensaje": "Se ha registrado un nuevo usuario: dadawda dawdadawdadw.",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 20:15:08",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "425255cb-8102-4915-b50c-d2107542fb93",
+        "titulo": "Usuario Actualizado",
+        "mensaje": "Se actualizaron los datos del usuario Carmeddd jnjnjnjnj.",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 20:14:34",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "dd4fad05-4083-42c5-abb1-ddcc6fa979ac",
+        "titulo": "Nuevo Registro Externo",
+        "mensaje": "Un nuevo usuario se ha registrado por fuera: dada dawdadadw (Cédula: 213123123).",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 20:12:55",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "e8f6c17e-5906-431f-985b-3d2ff4b3f0dd",
+        "titulo": "Nuevo Registro Externo",
+        "mensaje": "Un nuevo usuario se ha registrado por fuera: wadqadqawda awdawdadaw (Cédula: 3262629626).",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 20:07:10",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "f250a6b2-8788-47f0-8daa-7b203bf60132",
+        "titulo": "Nuevo Registro Externo",
+        "mensaje": "Un nuevo usuario se ha registrado por fuera: adawwd dadawdawdawdawdad (Cédula: 2313123123).",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 20:05:31",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "e5012a92-47af-4c4f-8a57-5357fad557de",
+        "titulo": "Nuevo Registro Externo",
+        "mensaje": "Un nuevo usuario se ha registrado por fuera: wdadawda dawdawdawda (Cédula: 2312312312).",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 20:03:26",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "0262e193-c310-4136-85e3-e5e68b61064e",
+        "titulo": "Nuevo Registro Externo",
+        "mensaje": "Un nuevo usuario se ha registrado por fuera: adadawdawd awdawdadaw (Cédula: 6565656).",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 19:58:49",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "e007a5a2-25dc-4e8f-823a-dbb954ebad28",
+        "titulo": "Usuario Actualizado",
+        "mensaje": "Se actualizaron los datos del usuario Carmeddd jnjnjnjnj.",
+        "url_destino": "/usuarios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "usuarios",
+        "fecha_creacion": "2026-09-17 19:58:06",
+        "leido_por": [
+            "14094670",
+            "18998754"
+        ]
+    },
+    {
+        "id": "e3d8b593-bbf6-4046-b868-56fd1dbe6750",
+        "titulo": "Nuevo Pago Registrado",
+        "mensaje": "Se ha registrado un pago para el cliente 18998754.",
+        "url_destino": "/pagos/listar_admin",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "pagos",
+        "fecha_creacion": "2026-09-17 13:44:33",
+        "leido_por": [
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "6fe1eefc-a25f-4802-b015-fd819aaa3dd5",
+        "titulo": "Pago Procesado",
+        "mensaje": "Tu pago o abono ha sido procesado con éxito.",
+        "url_destino": "/pagos/listar_pagos",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "18998754",
+        "modulo": "pagos",
+        "fecha_creacion": "2026-09-17 13:44:33",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "3551ac96-67b7-4d23-9416-f79d068ae5a5",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 29880513.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-17 13:35:05",
+        "leido_por": [
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "fab983fd-0808-4a62-9170-82b6ab1f350b",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-17 13:35:05",
+        "leido_por": []
+    },
+    {
+        "id": "51aeac6e-33c1-4154-ba2c-a42a028619d9",
+        "titulo": "Venta Actualizada",
+        "mensaje": "Se ha modificado la información de un registro de venta.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-17 13:26:30",
+        "leido_por": [
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "a6c1a8f2-53fe-4042-adcb-96986ed95492",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 29880513.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-17 13:12:51",
+        "leido_por": [
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "55b47bf5-a6ab-4ff4-b50d-fc0ab24afba7",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-17 13:12:51",
+        "leido_por": []
+    },
+    {
+        "id": "24504f27-fe4f-4da5-9330-65595eec9b4c",
+        "titulo": "Nuevo Pago Registrado",
+        "mensaje": "Se ha registrado un pago para el cliente 18998754.",
+        "url_destino": "/pagos/listar_admin",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "pagos",
+        "fecha_creacion": "2026-09-17 12:40:42",
+        "leido_por": [
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "a51d4bcd-9f9f-49d6-afa0-d1e1a651a5cd",
+        "titulo": "Pago Procesado",
+        "mensaje": "Tu pago o abono ha sido procesado con éxito.",
+        "url_destino": "/pagos/listar_pagos",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "18998754",
+        "modulo": "pagos",
+        "fecha_creacion": "2026-09-17 12:40:42",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "b27bc6b8-afc8-4592-b2ae-4f966f65d1be",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 29880513.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-17 12:39:01",
+        "leido_por": [
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "f2b29a30-55ea-46b7-ab1f-ee7cdbaaee84",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-17 12:39:01",
+        "leido_por": []
+    },
+    {
+        "id": "5bca7003-fe40-48c7-a910-48c730a59db0",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'seguridad' (Usuario: 20123456).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-14 16:28:31",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "ffd2b8e4-72e1-45a0-83b2-d329a2c68dda",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'automall' (Usuario: 20123456).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-14 16:28:27",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "ea06facb-e726-422d-b27e-de800253c19c",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'automall' (Usuario: 20123456).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-14 16:27:58",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "adaf4a26-e47b-4504-991b-a1aaf7b462e8",
+        "titulo": "Nuevo Vehículo Registrado",
+        "mensaje": "Se ha ingresado el vehículo con placa Fhi356d al inventario.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-14 16:22:24",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "8e5d03d8-93e1-43b1-b53f-f684fdc647f6",
+        "titulo": "Reporte de Servicios Generado",
+        "mensaje": "Se ha generado un reporte de servicios.",
+        "url_destino": "/servicios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "servicios",
+        "fecha_creacion": "2026-09-14 00:37:32",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "c3de7aad-fc0c-471a-afba-6cc208db29ca",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo FJA-KSK.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-14 00:31:22",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "ffab916f-5faa-4c69-9c98-ea9b872c91be",
+        "titulo": "Cambio de Estado de Vehículo",
+        "mensaje": "El vehículo FJA-KSK cambió de estado: 'Vendido' ➔ 'Disponible'.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-14 00:30:58",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "9085a89e-23c8-4789-9258-9758adfb2763",
+        "titulo": "Vendedor Actualizado",
+        "mensaje": "Se actualizaron los datos del vendedor Carmehh eeeee (Cédula: 6656262223).",
+        "url_destino": "/vendedores/",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vendedor",
+        "fecha_creacion": "2026-09-14 00:23:19",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "ff09845f-81f5-48d9-adf2-ccbb1d59ad51",
+        "titulo": "Vendedor Actualizado",
+        "mensaje": "Se actualizaron los datos del vendedor Carmehh eeeee (Cédula: 6656262223).",
+        "url_destino": "/vendedores/",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vendedor",
+        "fecha_creacion": "2026-09-14 00:22:55",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "737d2b62-fb12-4ddd-a022-c03a0b8ef507",
+        "titulo": "Vendedor Activado",
+        "mensaje": "El vendedor Carmefdddddddddddddddddddddddd eeeee ha sido activado.",
+        "url_destino": "/vendedores/",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vendedor",
+        "fecha_creacion": "2026-09-14 00:22:39",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "21f70619-345a-4207-8c56-1efae194f81a",
+        "titulo": "Vendedor Desactivado",
+        "mensaje": "El vendedor Carmefdddddddddddddddddddddddd eeeee ha sido desactivado.",
+        "url_destino": "/vendedores/",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vendedor",
+        "fecha_creacion": "2026-09-14 00:22:32",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "a97defdf-9c09-4ce0-bcb7-3b74261ac715",
+        "titulo": "Nuevo Vendedor Registrado",
+        "mensaje": "Se registró al vendedor Carmefdddddddddddddddddddddddd eeeee (Cédula: 6656262223).",
+        "url_destino": "/vendedores/",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vendedor",
+        "fecha_creacion": "2026-09-14 00:22:11",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "de25baca-68f5-4145-b229-3458127928bd",
+        "titulo": "Mantenimiento Finalizado",
+        "mensaje": "El mantenimiento #40 del vehículo EE5E55E ha sido finalizado.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-14 00:20:23",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "edf91b1c-01d6-409a-91dd-e66f77c99905",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo KSLDUFI.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-13 17:37:34",
+        "leido_por": [
+            "20123456",
+            "18998754",
+            "14094670"
+        ]
+    },
+    {
+        "id": "648ed2c4-5ffd-48a9-82fc-7e7b8d272747",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo YUHH544.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-13 17:29:17",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "4f0185c8-6ad0-4fcc-a23e-bdfb115c3849",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo YUY66767.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-13 01:39:31",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "19fd4043-3ee5-4235-874c-f713b2f05d5d",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo KSLDUFI.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-13 00:44:28",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "cbbdf02a-fed9-4aa6-99d9-46ef8431d5e5",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo KSLDUFI.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-13 00:41:21",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "305e6da9-6c33-48b5-bc7b-eb0347eabfa5",
+        "titulo": "Nuevo Vehículo Registrado",
+        "mensaje": "Se ha ingresado el vehículo con placa KSLDUFI al inventario.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-13 00:08:24",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "b48f4e96-f77d-4817-abae-e00b12c38596",
+        "titulo": "Reporte de Mantenimiento Generado",
+        "mensaje": "Se ha generado un reporte de mantenimiento operacional.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-12 21:57:55",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "83b19332-7440-4fac-a303-d0ca056b362e",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 29880513.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-12 21:44:28",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "1c38c345-4cb0-4ff2-87b8-282355113d89",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-12 21:44:28",
+        "leido_por": [
+            "29880513"
+        ]
+    },
+    {
+        "id": "2cf83612-da63-49b9-86a3-b5d12d7c8d71",
+        "titulo": "Servicio Finalizado",
+        "mensaje": "El servicio #2 del vehículo YUHH544 ha sido finalizado.",
+        "url_destino": "/servicios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "servicios",
+        "fecha_creacion": "2026-09-12 21:42:12",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "9b3b0a14-ffd6-4cf1-a05d-bbe03698b1c9",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 29880513.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-12 21:41:42",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "d303c344-cc35-438b-bd5d-6d15159c1224",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-12 21:41:41",
+        "leido_por": [
+            "29880513"
+        ]
+    },
+    {
+        "id": "e098bdeb-138a-489d-b126-15e82d14aa0c",
+        "titulo": "Nueva Cita Registrada",
+        "mensaje": "El cliente 29880513 agendó una cita para el 2026-09-17 a las 13:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "citas",
+        "fecha_creacion": "2026-09-12 21:29:29",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "63947b64-5f51-40be-b3b0-57440b648206",
+        "titulo": "Cita Agendada",
+        "mensaje": "Tu cita ha sido agendada para el 2026-09-17 a las 13:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "citas",
+        "fecha_creacion": "2026-09-12 21:29:29",
+        "leido_por": [
+            "29880513"
+        ]
+    },
+    {
+        "id": "9f7ec5d5-9343-4bd2-8ce1-511894c4c2f4",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'vehiculos' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-09-12 21:26:59",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "7596aedb-67dc-42b6-9ac3-fc3048b9127c",
+        "titulo": "Servicio Actualizado",
+        "mensaje": "Se actualizó el servicio 'limpieza' del vehículo YUHH544.",
+        "url_destino": "/servicios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "servicios",
+        "fecha_creacion": "2026-09-12 21:24:54",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "a390ade6-e33f-47f0-bf0a-c348f7ee0298",
+        "titulo": "Nuevo Servicio Registrado",
+        "mensaje": "Se registró el servicio 'limpieza' para el vehículo YUHH544.",
+        "url_destino": "/servicios",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "servicios",
+        "fecha_creacion": "2026-09-12 21:24:37",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "869bd5b6-0c37-4465-8629-4e2866775f49",
+        "titulo": "Mantenimiento Finalizado",
+        "mensaje": "El mantenimiento #2 del vehículo YUHH544 ha sido finalizado.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-12 21:20:02",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "f1330a85-c767-4fec-8826-3dc37a4835d4",
+        "titulo": "Nuevo Taller Registrado",
+        "mensaje": "Se ha registrado el taller 'Alan calito'.",
+        "url_destino": "/taller",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "taller",
+        "fecha_creacion": "2026-09-12 21:12:48",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "73b56ba4-939a-477a-a1a3-bddaeef98c30",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'hilux' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-12 21:10:11",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "be90aed6-3613-44e7-bdd0-8c0bbc1fc577",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo YUY66767.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-12 21:08:47",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "c8f99651-46e3-439a-ba1f-410cda417225",
+        "titulo": "Rol Actualizado",
+        "mensaje": "Se han actualizado los datos del rol 'Jefe de patio' (ID: #5).",
+        "url_destino": "/roles/gestion",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "roles",
+        "fecha_creacion": "2026-09-12 01:17:43",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "2c672dbe-f5af-47c6-9f0b-da122a2fb616",
+        "titulo": "Venta Actualizada",
+        "mensaje": "Se ha modificado la información de un registro de venta.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-12 00:30:27",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "8b050539-2e34-4499-b294-4f94d4f75f08",
+        "titulo": "Venta Actualizada",
+        "mensaje": "Se ha modificado la información de un registro de venta.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-12 00:30:04",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "7bb17dce-8cdb-4a92-8a9e-20e488105029",
+        "titulo": "Venta Actualizada",
+        "mensaje": "Se ha modificado la información de un registro de venta.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-12 00:29:32",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "97659704-ae61-429f-95f0-3e28a4459e36",
+        "titulo": "Mantenimiento Actualizado",
+        "mensaje": "Se actualizaron los datos del mantenimiento #2.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-11 23:02:10",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "cc2bf04e-b6f0-4d48-b258-74c6d161e89f",
+        "titulo": "Mantenimiento Actualizado",
+        "mensaje": "Se actualizaron los datos del mantenimiento #2.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-11 23:01:12",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "6c49d8ee-cfd3-4329-b098-f9d1b1c03785",
+        "titulo": "Nuevo Mantenimiento Registrado",
+        "mensaje": "Se registró un mantenimiento para el vehículo YUHH544.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-11 23:00:30",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "65c54e95-68bf-4544-a992-b1d1667cd508",
+        "titulo": "Cambio de Estado de Vehículo",
+        "mensaje": "El vehículo YUY66767 cambió de estado: 'Vendido' ➔ 'Disponible'.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 14:20:31",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "2ca72f18-e89f-4efe-8095-0ac0936d8f45",
+        "titulo": "Cambio de Estado de Vehículo",
+        "mensaje": "El vehículo YUY66767 cambió de estado: 'Disponible' ➔ 'Vendido'.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 14:19:28",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "0dd00ec8-f5e8-4842-a89a-af1af30dadd2",
+        "titulo": "Cambio de Estado de Vehículo",
+        "mensaje": "El vehículo YUY66767 cambió de estado: 'Vendido' ➔ 'Disponible'.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 14:10:09",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "5bb9650d-ff9f-45d0-ad4f-517f774fa66e",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo YUY66767.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 14:09:39",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "84aa9de3-b608-4558-b87c-d74595bdbdd2",
+        "titulo": "Cambio de Estado de Vehículo",
+        "mensaje": "El vehículo YUY66767 cambió de estado: 'Disponible' ➔ 'Vendido'.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 13:58:55",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "c5b2d34c-575e-43ca-8665-4454a59466b9",
+        "titulo": "Modelo Eliminado",
+        "mensaje": "El modelo 'ID 4' ha sido eliminado del catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 13:56:59",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "f6ee3dc4-74cb-4d4a-b9f3-d53e59a05310",
+        "titulo": "Modelo Actualizado",
+        "mensaje": "Se ha actualizado la información del modelo 'Corolla'.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 13:56:18",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "e03ffde3-df57-44d0-9877-2c7504ec4fe1",
+        "titulo": "Marca Eliminada",
+        "mensaje": "La marca 'ID 5' ha sido eliminada del sistema.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 13:55:10",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "ebb95345-947b-42fe-8327-03c6a2d18116",
+        "titulo": "Marca Actualizada",
+        "mensaje": "Se ha actualizado la información de la marca 'Hola'.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 13:52:18",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "fe4c3527-52b3-4393-ac28-d9d0cef11b2e",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'ventas' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-09-11 12:39:10",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "224cb6c6-373c-403e-9274-20ed9a392fa7",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 29880513.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-11 12:31:09",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "2fa57240-6b4e-401b-b87f-5bd82bd896ce",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-11 12:31:09",
+        "leido_por": [
+            "29880513"
+        ]
+    },
+    {
+        "id": "f39ea8d3-a0b9-44c9-8e14-a3537c16aac8",
+        "titulo": "Propietario Actualizado",
+        "mensaje": "Se actualizaron los datos del propietario Yenifer Escobar (C.I./RIF: 14094670).",
+        "url_destino": "/propietarios/lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "propietarios",
+        "fecha_creacion": "2026-09-11 12:04:03",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "e08a25a0-bb0f-4b55-bc64-3479bc99544a",
+        "titulo": "Nuevo Modelo Registrado",
+        "mensaje": "Se ha registrado el modelo 'Corolla' en el catálogo.",
+        "url_destino": "/modelos/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 12:01:48",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "f69df40d-71f1-41ea-8546-e9983bb78d26",
+        "titulo": "Nueva Marca Registrada",
+        "mensaje": "Se ha registrado la marca 'Holaa' en el catálogo.",
+        "url_destino": "/marcas/registro",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 12:00:00",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "58f1817c-51b5-4dbb-9193-8c52bf1add10",
+        "titulo": "Vehículo Actualizado",
+        "mensaje": "Se actualizaron la información o expedientes del vehículo YUY66767.",
+        "url_destino": "/vehiculos-lista",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "vehiculos",
+        "fecha_creacion": "2026-09-11 11:56:37",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "6e76d2f1-b782-4c86-bf40-6378fa20b662",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 14094670 ha actualizado los permisos para el rol (ID: 1).",
+        "url_destino": "/gestionar?cod_rol=1",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-11 09:33:44",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "34c42d3f-4d28-4966-8944-98164c728a69",
+        "titulo": "Alerta: Base de Datos Restaurada",
+        "mensaje": "¡Atención! La base de datos 'automall' ha sido restaurada desde un respaldo por el usuario 18998754.",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-06 23:15:21",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "911fbb84-3332-4aef-be73-ec6d08667673",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 18998754 ha actualizado los permisos para el rol (ID: 1).",
+        "url_destino": "/gestionar?cod_rol=1",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-06 23:14:50",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "bf3f2f7d-3949-4348-bd6a-434cc14146e3",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 18998754 ha actualizado los permisos para el rol (ID: 1).",
+        "url_destino": "/gestionar?cod_rol=1",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-06 23:14:37",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "5d8f566d-148d-4a03-a209-e64c2529e6b3",
+        "titulo": "Nuevo Módulo Creado",
+        "mensaje": "Se ha registrado exitosamente el módulo 'Bancos'.",
+        "url_destino": "/configuracion/modulos-acciones",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "configuracion",
+        "fecha_creacion": "2026-09-06 23:14:23",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "fbad575d-ead0-4abc-a8b8-f85ec806c29f",
+        "titulo": "Nuevo Módulo Creado",
+        "mensaje": "Se ha registrado exitosamente el módulo 'Metodo'.",
+        "url_destino": "/configuracion/modulos-acciones",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "configuracion",
+        "fecha_creacion": "2026-09-06 23:14:15",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "9ec1fec8-b06c-4871-907c-2b0da4573e69",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'automall' (Usuario: 18998754).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-03 12:00:42",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "2515fac0-7e8e-4dfb-a083-f21035f43e7a",
+        "titulo": "Respaldo Generado",
+        "mensaje": "Se ha generado un nuevo respaldo de la base de datos 'automall' (Usuario: 18998754).",
+        "url_destino": "/mantenimiento",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento",
+        "fecha_creacion": "2026-09-03 11:59:57",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "ae99795f-4a70-4777-9273-7b63e135bc28",
+        "titulo": "Reporte Estadístico exportado",
+        "mensaje": "Se ha exportado el reporte estadístico del módulo 'vehiculos' en formato PDF.",
+        "url_destino": "/reportes/estadisticas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "estadisticas",
+        "fecha_creacion": "2026-09-03 11:57:53",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "00496794-45bc-4e0e-815c-e14d5c90a741",
+        "titulo": "Mantenimiento Finalizado",
+        "mensaje": "El mantenimiento #2 del vehículo YUHH544 ha sido finalizado.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-03 11:54:54",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "a5cb5a22-8ec8-42a0-961a-8eb93077210e",
+        "titulo": "Nuevo Mantenimiento Registrado",
+        "mensaje": "Se registró un mantenimiento para el vehículo YUHH544.",
+        "url_destino": "/mantenimiento-operacional",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "mantenimiento_operacional",
+        "fecha_creacion": "2026-09-03 11:52:44",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "342fb20a-a8ee-47a7-bd67-80c176f78b71",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 31026149.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-03 11:47:23",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "c1693005-3d15-4d14-8751-bbdad47d8d91",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "31026149",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-03 11:47:23",
+        "leido_por": []
+    },
+    {
+        "id": "8639253e-f32c-445e-866d-1f69c2b0cee4",
+        "titulo": "Nueva Cita Registrada",
+        "mensaje": "El cliente 31026149 agendó una cita para el 2026-09-04 a las 12:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "citas",
+        "fecha_creacion": "2026-09-03 11:43:13",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "3acb2e48-d339-49ef-b033-b7b2f53fb920",
+        "titulo": "Cita Agendada",
+        "mensaje": "Tu cita ha sido agendada para el 2026-09-04 a las 12:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "31026149",
+        "modulo": "citas",
+        "fecha_creacion": "2026-09-03 11:43:13",
+        "leido_por": []
+    },
+    {
+        "id": "1828bae7-9914-464d-87f1-4ad434446e5e",
+        "titulo": "Matriz de Permisos Modificada",
+        "mensaje": "El usuario 18998754 ha actualizado los permisos para el rol (ID: 4).",
+        "url_destino": "/gestionar?cod_rol=4",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "permisos",
+        "fecha_creacion": "2026-09-03 11:41:43",
+        "leido_por": [
+            "14094670",
+            "20123456",
+            "18998754"
+        ]
+    },
+    {
+        "id": "5ced1dc0-36aa-4f16-ba19-3982c376ad1b",
+        "titulo": "Nuevo Banco",
+        "mensaje": "Se ha registrado el banco 'banesco' en el sistema.",
+        "url_destino": "/bancos/gestion",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "configuracion",
+        "fecha_creacion": "2026-09-03 10:50:49",
+        "leido_por": [
+            "18998754",
+            "14094670",
+            "20123456"
+        ]
+    },
+    {
+        "id": "09b4705c-78a7-4ac0-8a59-ce63979336ac",
+        "titulo": "Nueva Cita Registrada",
+        "mensaje": "El cliente 29880513 agendó una cita para el 2026-09-03 a las 12:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "citas",
+        "fecha_creacion": "2026-09-03 10:38:50",
+        "leido_por": [
+            "18998754",
+            "14094670",
+            "20123456"
+        ]
+    },
+    {
+        "id": "014f00ed-6e61-4dc9-8f55-fb1bc649d0cd",
+        "titulo": "Cita Agendada",
+        "mensaje": "Tu cita ha sido agendada para el 2026-09-03 a las 12:00:00.",
+        "url_destino": "/consultar",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "citas",
+        "fecha_creacion": "2026-09-03 10:38:50",
+        "leido_por": [
+            "29880513"
+        ]
+    },
+    {
+        "id": "9de634b4-feee-4b50-8c57-ca921e6a98c9",
+        "titulo": "Pago Anulado",
+        "mensaje": "El usuario 18998754 anuló un pago. Motivo: porque si compadre",
+        "url_destino": "/pagos/listar_admin",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "pagos",
+        "fecha_creacion": "2026-09-03 10:37:23",
+        "leido_por": [
+            "18998754",
+            "14094670",
+            "20123456"
+        ]
+    },
+    {
+        "id": "487fdc4f-38e6-4331-889f-10df739f1870",
+        "titulo": "Pago Cancelado",
+        "mensaje": "Se ha anulado un pago. Motivo: porque si compadre...",
+        "url_destino": "/pagos/listar_pagos",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "18998754",
+        "modulo": "pagos",
+        "fecha_creacion": "2026-09-03 10:37:23",
+        "leido_por": [
+            "18998754"
+        ]
+    },
+    {
+        "id": "859a4b8f-0a09-4a59-898b-100f5377094f",
+        "titulo": "Nueva Venta Registrada",
+        "mensaje": "Se ha registrado exitosamente una nueva venta para el cliente 29880513.",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2,
+            3
+        ],
+        "id_cliente": null,
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-03 10:36:15",
+        "leido_por": [
+            "18998754",
+            "14094670",
+            "20123456"
+        ]
+    },
+    {
+        "id": "30e30e87-eaea-42c5-9e57-5cb5f5c7f64f",
+        "titulo": "Vehículo Adquirido",
+        "mensaje": "Tu compra ha sido registrada con éxito. ¡Felicidades por tu nuevo vehículo!",
+        "url_destino": "/ventas/lista_ventas",
+        "tipo_destino": "CLIENTE",
+        "roles": [],
+        "id_cliente": "29880513",
+        "modulo": "ventas",
+        "fecha_creacion": "2026-09-03 10:36:15",
+        "leido_por": [
+            "29880513"
+        ]
+    },
+    {
+        "id": "91da2672-7464-4d2e-ab97-9f460bffc8e0",
+        "titulo": "Nuevo Banco",
+        "mensaje": "Se ha registrado el banco 'universal' en el sistema.",
+        "url_destino": "/bancos/gestion",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "configuracion",
+        "fecha_creacion": "2026-09-03 10:34:11",
+        "leido_por": [
+            "18998754",
+            "14094670",
+            "20123456"
+        ]
+    },
+    {
+        "id": "8892deb1-f79a-41ce-b656-d79757074e96",
+        "titulo": "Nuevo Método de Pago",
+        "mensaje": "Se ha registrado el método 'yen' en el sistema.",
+        "url_destino": "/metodos-pago/gestion",
+        "tipo_destino": "ROL",
+        "roles": [
+            1,
+            2
+        ],
+        "id_cliente": null,
+        "modulo": "configuracion",
+        "fecha_creacion": "2026-09-03 10:33:47",
+        "leido_por": [
+            "18998754",
+            "14094670",
+            "20123456"
+        ]
+    }
+]

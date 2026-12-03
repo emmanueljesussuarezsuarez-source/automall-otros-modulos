@@ -1,0 +1,17 @@
+REGISTRO DE PRUEBA DE ACEPTACION - VEHICULOS
+Fecha: 2026-11-27T10:52:49-04:00
+Servidor: http://127.0.0.1:5000
+Comando: C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/aceptacion/test_acep_vehiculo.py -v --tb=short
+--- SALIDA REAL ---
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\OneDrive\Documents\Automall
+configfile: pytest.ini
+plugins: locust-2.47.0, cov-7.1.0, playwright-0.10.0
+collecting ... collected 1 item
+
+tests/aceptacion/test_acep_vehiculo.py::test_aceptacion_cp01_01_flujo_completo_vehiculo[chromium] PASSED [100%]
+
+============================== 1 passed in 9.57s ==============================
+Codigo de salida: 0
