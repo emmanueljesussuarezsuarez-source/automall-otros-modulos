@@ -88,7 +88,7 @@ def test_integration_gestion_monedas_get_vacio_y_sin_permiso(app, monkeypatch, m
 
     monkeypatch.setattr(permisos_utils.Permiso, "verificar_acceso", lambda *args: True)
     with client.session_transaction() as sess:
-        sess["cod_rol"] = 1
+        sess["cod_rol"] = 2
     res_ok = client.get("/monedas/gestion")
     assert res_ok.status_code == 200
 
