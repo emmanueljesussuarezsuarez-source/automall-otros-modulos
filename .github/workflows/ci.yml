@@ -56,10 +56,10 @@ jobs:
           mysql -e "CREATE DATABASE IF NOT EXISTS seguridad CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
           mysql -e "CREATE DATABASE IF NOT EXISTS automall_test CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
           mysql -e "CREATE DATABASE IF NOT EXISTS seguridad_test CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
-          mysql automall < automall.sql
           mysql seguridad < seguridad.sql
-          mysql automall_test < automall.sql
           mysql seguridad_test < seguridad.sql
+          mysql automall < automall.sql
+          mysql automall_test < automall.sql
 
       - name: Instalar dependencias de Python y Playwright
         run: |
